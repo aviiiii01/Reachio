@@ -4,6 +4,69 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 
+class UserRegisterRequest(BaseModel):
+    """Payload to register a new user account."""
+
+    email: str
+    password: str
+    full_name: str = ""
+
+
+class UserLoginRequest(BaseModel):
+    """Payload to log in an existing user."""
+
+    email: str
+    password: str
+
+
+class UserPublic(BaseModel):
+    """Safe user profile returned to the client (never exposes secrets)."""
+
+    id: int
+    email: str
+    full_name: str
+    sender_name: str
+    smtp_user: str
+    smtp_host: str
+    smtp_port: int
+    imap_host: str
+    imap_port: int
+    smtp_configured: bool
+    outreach_mode: str = "template"
+    queue_limit: int = 40
+    llm_delay_seconds: int = 60
+    custom_note: str = ""
+
+
+class OutreachPreferencesUpdate(BaseModel):
+    """Per-user saved outreach mode, queue limits, and optional note."""
+
+    outreach_mode: str = "template"
+    queue_limit: int = Field(default=40, ge=1, le=500)
+    llm_delay_seconds: int = Field(default=60, ge=0, le=300)
+    custom_note: str = ""
+
+
+class AuthResponse(BaseModel):
+    """JWT token + public user info."""
+
+    access_token: str
+    token_type: str = "bearer"
+    user: UserPublic
+
+
+class MailSettingsUpdate(BaseModel):
+    """Per-user SMTP/IMAP credentials (App Password stored encrypted)."""
+
+    sender_name: str = ""
+    smtp_user: str
+    smtp_password: Optional[str] = None
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 587
+    imap_host: str = "imap.gmail.com"
+    imap_port: int = 993
+
+
 class CandidateProfile(BaseModel):
     """Structured candidate profile extracted from a resume."""
 

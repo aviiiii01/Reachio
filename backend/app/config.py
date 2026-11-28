@@ -1,13 +1,13 @@
 """Application configuration loaded from environment variables and .env."""
 
 from pathlib import Path
+from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = BASE_DIR / "data"
 RESUMES_DIR = DATA_DIR / "resumes"
 EXPORTS_DIR = DATA_DIR / "exports"
-FRONTEND_DIR = BASE_DIR / "frontend"
 
 
 class Settings(BaseSettings):
@@ -19,10 +19,14 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # LLM
-    llm_provider: str = "gemini"
-    gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    # LLM (DeepInfra / OpenAI / legacy Gemini)
+    llm_provider: str = "deepinfra"
+    deepinfra_base_url: str = "https://api.deepinfra.com/v1/openai"
+    deepinfra_api_key: str = ""
+    llm_model: str = "google/gemini-2.5-pro"
+    llm_fast_model: str = "google/gemini-2.5-flash"
+    # gemini_api_key: str = ""
+    # gemini_model: str = "gemini-2.5-flash"
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
 
@@ -49,6 +53,17 @@ class Settings(BaseSettings):
 
     # Database
     database_path: str = str(DATA_DIR / "mail_agent.db")
+
+    # Multi-User Auth & Encryption
+    jwt_secret_key: str = ""
+    app_encryption_key: str = ""
+    jwt_expire_hours: int = 72
+
+    # CORS
+    cors_origins: List[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
 
 
 settings = Settings()
