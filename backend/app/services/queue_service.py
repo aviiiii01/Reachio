@@ -1,5 +1,6 @@
-"""Background Queue Manager with rate limits and 1-minute LLM API cooldown."""
+"""Per-user Background Queue Manager with rate limits and 1-minute LLM API cooldown."""
 
+import logging
 import random
 import threading
 import time
@@ -9,14 +10,23 @@ from app.agents.email_agent import draft_outreach_email
 from app.config import settings
 from app.database import get_db
 from app.models import CandidateProfile, HRLead
-from app.services.mail_service import _today_sent_count, send_single_email
+from app.services.mail_service import (
+    SMTPConfig,
+    _today_sent_count,
+    load_resume_attachment,
+    open_smtp_session,
+    send_single_email,
+)
 from app.services.sheet_service import update_sheet_status
+
+logger = logging.getLogger("queue_service")
 
 
 class OutreachQueueManager:
-    """Manages a single background worker that drafts (with cooldown) and sends emails."""
+    """Manages a background worker for one user that drafts (with cooldown) and sends emails."""
 
-    def __init__(self) -> None:
+    def __init__(self, user_id: int) -> None:
+        self.user_id = user_id
         self._lock = threading.Lock()
         self._thread: Optional[threading.Thread] = None
         self._stop_event = threading.Event()
@@ -46,12 +56,14 @@ class OutreachQueueManager:
             self._state["stop_requested"] = True
             self._state["last_message"] = "Stopping after current step..."
         self._stop_event.set()
+        logger.info("[user=%s] Queue stop requested", self.user_id)
         return self.status()
 
     def start(
         self,
         lead_ids: List[int],
         profile: CandidateProfile,
+        smtp_config: SMTPConfig,
         mode: str,
         dry_run: bool,
         max_items: int,
@@ -64,7 +76,7 @@ class OutreachQueueManager:
     ) -> Dict[str, Any]:
         with self._lock:
             if self._state["running"]:
-                raise RuntimeError("A queue is already running. Stop it first or wait for completion.")
+                raise RuntimeError("Your queue is already running. Stop it first or wait for completion.")
 
             capped_ids = lead_ids[: max(1, max_items)]
             self._stop_event.clear()
@@ -82,12 +94,17 @@ class OutreachQueueManager:
                 "waiting_seconds": 0,
                 "last_message": f"Starting queue for {len(capped_ids)} lead(s)...",
             }
+        logger.info(
+            "[user=%s] Queue starting — mode=%s, dry_run=%s, leads=%d (capped from %d), llm_delay=%ds",
+            self.user_id, mode, dry_run, len(capped_ids), len(lead_ids), llm_delay_seconds,
+        )
 
         self._thread = threading.Thread(
             target=self._run,
             args=(
                 capped_ids,
                 profile,
+                smtp_config,
                 mode,
                 dry_run,
                 llm_delay_seconds,
@@ -119,6 +136,7 @@ class OutreachQueueManager:
         self,
         lead_ids: List[int],
         profile: CandidateProfile,
+        smtp_config: SMTPConfig,
         mode: str,
         dry_run: bool,
         llm_delay_seconds: int,
@@ -128,153 +146,162 @@ class OutreachQueueManager:
         sheet_url_or_id: Optional[str],
         worksheet_name: Optional[str],
     ) -> None:
-        sent_today = 0 if dry_run else _today_sent_count()
+        sent_today = 0 if dry_run else _today_sent_count(self.user_id)
+        cached_resume = load_resume_attachment(profile.resume_path)
 
         try:
-            for idx, lead_id in enumerate(lead_ids):
-                if self._stop_event.is_set():
-                    break
+            with open_smtp_session(smtp_config=smtp_config, dry_run=dry_run) as smtp_client:
+                for idx, lead_id in enumerate(lead_ids):
+                    if self._stop_event.is_set():
+                        break
 
-                if not dry_run and sent_today >= settings.daily_send_limit:
+                    if not dry_run and sent_today >= settings.daily_send_limit:
+                        with self._lock:
+                            remaining = len(lead_ids) - idx
+                            self._state["skipped"] += remaining
+                            self._state["last_message"] = (
+                                f"Daily send limit ({settings.daily_send_limit}) reached. Queue paused."
+                            )
+                        break
+
+                    with get_db() as conn:
+                        row = conn.execute(
+                            "SELECT * FROM hr_leads WHERE id = ? AND user_id = ?",
+                            (lead_id, self.user_id),
+                        ).fetchone()
+
+                    if not row:
+                        with self._lock:
+                            self._state["skipped"] += 1
+                            self._state["processed"] += 1
+                        continue
+
+                    lead = HRLead(**dict(row))
+                    if lead.status == "Sent" and not dry_run:
+                        with self._lock:
+                            self._state["skipped"] += 1
+                            self._state["processed"] += 1
+                        continue
+
                     with self._lock:
-                        remaining = len(lead_ids) - idx
-                        self._state["skipped"] += remaining
-                        self._state["last_message"] = (
-                            f"Daily send limit ({settings.daily_send_limit}) reached. Queue paused."
+                        self._state["current_lead_email"] = lead.email
+                        self._state["last_message"] = f"Processing {lead.hr_name} ({lead.company_name})..."
+
+                    try:
+                        used_llm = False
+                        if not lead.draft_subject or not lead.draft_body:
+                            draft = draft_outreach_email(
+                                lead=lead,
+                                profile=profile,
+                                custom_note=custom_note,
+                                mode=mode,
+                                template_subject=template_subject,
+                                template_body=template_body,
+                            )
+                            lead.draft_subject = draft["subject"]
+                            lead.draft_body = draft["body"]
+                            with get_db() as conn:
+                                conn.execute(
+                                    """
+                                    UPDATE hr_leads
+                                    SET draft_subject = ?, draft_body = ?, status = 'Drafted',
+                                        updated_at = CURRENT_TIMESTAMP
+                                    WHERE id = ? AND user_id = ?
+                                    """,
+                                    (lead.draft_subject, lead.draft_body, lead.id, self.user_id),
+                                )
+                            used_llm = mode == "ai"
+
+                        if used_llm and llm_delay_seconds > 0:
+                            ok = self._sleep_with_countdown(
+                                llm_delay_seconds,
+                                f"LLM cooldown before sending to {lead.email}",
+                            )
+                            if not ok:
+                                break
+
+                        send_single_email(
+                            recipient_email=lead.email,
+                            subject=lead.draft_subject,
+                            body=lead.draft_body,
+                            smtp_config=smtp_config,
+                            resume_path=profile.resume_path,
+                            dry_run=dry_run,
+                            smtp_client=smtp_client,
+                            cached_resume=cached_resume,
                         )
-                    break
-
-                with get_db() as conn:
-                    row = conn.execute(
-                        "SELECT * FROM hr_leads WHERE id = ?", (lead_id,)
-                    ).fetchone()
-
-                if not row:
-                    with self._lock:
-                        self._state["skipped"] += 1
-                        self._state["processed"] += 1
-                    continue
-
-                lead = HRLead(**dict(row))
-                if lead.status == "Sent" and not dry_run:
-                    with self._lock:
-                        self._state["skipped"] += 1
-                        self._state["processed"] += 1
-                    continue
-
-                with self._lock:
-                    self._state["current_lead_email"] = lead.email
-                    self._state["last_message"] = f"Processing {lead.hr_name} ({lead.company_name})..."
-
-                try:
-                    # Draft if needed (or if using general template without existing custom edit)
-                    used_llm = False
-                    if not lead.draft_subject or not lead.draft_body:
-                        draft = draft_outreach_email(
-                            lead=lead,
-                            profile=profile,
-                            custom_note=custom_note,
-                            mode=mode,
-                            template_subject=template_subject,
-                            template_body=template_body,
-                        )
-                        lead.draft_subject = draft["subject"]
-                        lead.draft_body = draft["body"]
+                        new_status = "Dry-Run Sent" if dry_run else "Sent"
                         with get_db() as conn:
                             conn.execute(
                                 """
                                 UPDATE hr_leads
-                                SET draft_subject = ?, draft_body = ?, status = 'Drafted',
+                                SET status = ?, sent_at = CURRENT_TIMESTAMP, error_message = '',
                                     updated_at = CURRENT_TIMESTAMP
-                                WHERE id = ?
+                                WHERE id = ? AND user_id = ?
                                 """,
-                                (lead.draft_subject, lead.draft_body, lead.id),
+                                (new_status, lead.id, self.user_id),
                             )
-                        used_llm = mode == "ai"
-
-                    # Wait ~1 min after LLM API call before sending/continuing
-                    if used_llm and llm_delay_seconds > 0:
-                        ok = self._sleep_with_countdown(
-                            llm_delay_seconds,
-                            f"LLM cooldown before sending to {lead.email}",
-                        )
-                        if not ok:
-                            break
-
-                    send_single_email(
-                        recipient_email=lead.email,
-                        subject=lead.draft_subject,
-                        body=lead.draft_body,
-                        resume_path=profile.resume_path,
-                        dry_run=dry_run,
-                    )
-                    new_status = "Dry-Run Sent" if dry_run else "Sent"
-                    with get_db() as conn:
-                        conn.execute(
-                            """
-                            UPDATE hr_leads
-                            SET status = ?, sent_at = CURRENT_TIMESTAMP, error_message = '',
-                                updated_at = CURRENT_TIMESTAMP
-                            WHERE id = ?
-                            """,
-                            (new_status, lead.id),
-                        )
-                        conn.execute(
-                            """
-                            INSERT INTO send_logs (lead_id, recipient_email, subject, dry_run, status, detail)
-                            VALUES (?, ?, ?, ?, ?, ?)
-                            """,
-                            (
-                                lead.id,
-                                lead.email,
-                                lead.draft_subject,
-                                1 if dry_run else 0,
+                            conn.execute(
+                                """
+                                INSERT INTO send_logs (user_id, lead_id, recipient_email, subject, dry_run, status, detail)
+                                VALUES (?, ?, ?, ?, ?, ?, ?)
+                                """,
+                                (
+                                    self.user_id,
+                                    lead.id,
+                                    lead.email,
+                                    lead.draft_subject,
+                                    1 if dry_run else 0,
+                                    new_status,
+                                    "Queued dry-run" if dry_run else "Queued SMTP send",
+                                ),
+                            )
+                        if sheet_url_or_id and lead.sheet_row_index:
+                            update_sheet_status(
+                                sheet_url_or_id,
+                                lead.sheet_row_index,
                                 new_status,
-                                "Queued dry-run" if dry_run else "Queued SMTP send",
-                            ),
-                        )
-                    if sheet_url_or_id and lead.sheet_row_index:
-                        update_sheet_status(
-                            sheet_url_or_id,
-                            lead.sheet_row_index,
-                            new_status,
-                            worksheet_name,
-                        )
-
-                    with self._lock:
-                        self._state["sent"] += 1
-                        self._state["processed"] += 1
-                        self._state["last_message"] = f"{new_status} to {lead.email}"
-
-                    if not dry_run:
-                        sent_today += 1
-                        if idx < len(lead_ids) - 1 and not used_llm:
-                            delay = int(
-                                random.uniform(
-                                    settings.min_delay_seconds,
-                                    settings.max_delay_seconds,
-                                )
+                                worksheet_name,
                             )
-                            if delay > 0:
-                                ok = self._sleep_with_countdown(
-                                    delay, "Rate-limit delay before next email"
+
+                        with self._lock:
+                            self._state["sent"] += 1
+                            self._state["processed"] += 1
+                            self._state["last_message"] = f"{new_status} to {lead.email}"
+
+                        if not dry_run:
+                            sent_today += 1
+                            if idx < len(lead_ids) - 1 and not used_llm:
+                                delay = int(
+                                    random.uniform(
+                                        settings.min_delay_seconds,
+                                        settings.max_delay_seconds,
+                                    )
                                 )
-                                if not ok:
-                                    break
-                except Exception as exc:
-                    with get_db() as conn:
-                        conn.execute(
-                            """
-                            UPDATE hr_leads
-                            SET status = 'Failed', error_message = ?, updated_at = CURRENT_TIMESTAMP
-                            WHERE id = ?
-                            """,
-                            (str(exc), lead.id),
+                                if delay > 0:
+                                    ok = self._sleep_with_countdown(
+                                        delay, "Rate-limit delay before next email"
+                                    )
+                                    if not ok:
+                                        break
+                    except Exception as exc:
+                        with get_db() as conn:
+                            conn.execute(
+                                """
+                                UPDATE hr_leads
+                                SET status = 'Failed', error_message = ?, updated_at = CURRENT_TIMESTAMP
+                                WHERE id = ? AND user_id = ?
+                                """,
+                                (str(exc), lead.id, self.user_id),
+                            )
+                        with self._lock:
+                            self._state["failed"] += 1
+                            self._state["processed"] += 1
+                            self._state["last_message"] = f"Failed {lead.email}: {exc}"
+                        logger.error(
+                            "[user=%s] Queue send FAILED for %s (lead_id=%d): %s",
+                            self.user_id, lead.email, lead.id, exc, exc_info=True,
                         )
-                    with self._lock:
-                        self._state["failed"] += 1
-                        self._state["processed"] += 1
-                        self._state["last_message"] = f"Failed {lead.email}: {exc}"
         finally:
             with self._lock:
                 self._state["running"] = False
@@ -287,6 +314,17 @@ class OutreachQueueManager:
                         f"Queue finished: {self._state['sent']} sent, "
                         f"{self._state['failed']} failed, {self._state['skipped']} skipped."
                     )
+                final_msg = self._state["last_message"]
+            logger.info("[user=%s] Queue finished — %s", self.user_id, final_msg)
 
 
-queue_manager = OutreachQueueManager()
+_registry_lock = threading.Lock()
+_user_queues: Dict[int, OutreachQueueManager] = {}
+
+
+def get_queue_manager(user_id: int) -> OutreachQueueManager:
+    """Return the dedicated OutreachQueueManager instance for user_id."""
+    with _registry_lock:
+        if user_id not in _user_queues:
+            _user_queues[user_id] = OutreachQueueManager(user_id)
+        return _user_queues[user_id]

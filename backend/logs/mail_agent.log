@@ -1,0 +1,665 @@
+2026-11-28 14:42:06  [32mINFO[0m root               | ============================================================
+2026-11-28 14:42:06  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:42:06  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:42:06  [32mINFO[0m root               | ============================================================
+2026-11-28 14:42:06  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:42:06  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:44:02  [32mINFO[0m template           | [user=1] AI template generation requested
+2026-11-28 14:44:02  [32mINFO[0m template           | [user=1] Calling LLM for template — candidate=Avinash
+2026-11-28 14:44:02  [32mINFO[0m google_genai.models | AFC is enabled with max remote calls: 10.
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10f1afcb0>
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x10f1288c0> server_hostname='generativelanguage.googleapis.com' timeout=None
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10f165450>
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-28 14:44:02  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-28 14:44:11  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'X-Gemini-Service-Tier', b'standard'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Sat, 28 Nov 2026 09:14:11 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=8226'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2026-11-28 14:44:11  [32mINFO[0m httpx2             | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-28 14:44:11  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-28 14:44:11  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-28 14:44:11  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-28 14:44:11  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-28 14:44:11  [36mDEBUG[0m httpcore2.connection | close.started
+2026-11-28 14:44:11  [36mDEBUG[0m httpcore2.connection | close.complete
+2026-11-28 14:44:11  [32mINFO[0m template           | [user=1] AI template done — subject='Building GenAI & Multi-Agent Systems at {company_name} | {fu…'
+2026-11-28 14:44:11  [32mINFO[0m main               | POST   /api/template/generate                        → 200
+2026-11-28 14:44:20  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:44:21  [32mINFO[0m root               | ============================================================
+2026-11-28 14:44:21  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:44:21  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:44:21  [32mINFO[0m root               | ============================================================
+2026-11-28 14:44:21  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:44:21  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:44:36  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:44:36  [32mINFO[0m root               | ============================================================
+2026-11-28 14:44:36  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:44:36  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:44:36  [32mINFO[0m root               | ============================================================
+2026-11-28 14:44:36  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:44:36  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:44:51  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:44:51  [32mINFO[0m root               | ============================================================
+2026-11-28 14:44:51  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:44:51  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:44:51  [32mINFO[0m root               | ============================================================
+2026-11-28 14:44:51  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:44:51  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:45:06  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:45:07  [32mINFO[0m root               | ============================================================
+2026-11-28 14:45:07  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:45:07  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:45:07  [32mINFO[0m root               | ============================================================
+2026-11-28 14:45:07  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:45:07  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:45:11  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:45:11  [32mINFO[0m root               | ============================================================
+2026-11-28 14:45:11  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:45:11  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:45:11  [32mINFO[0m root               | ============================================================
+2026-11-28 14:45:11  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:45:11  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:45:23  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:45:24  [32mINFO[0m root               | ============================================================
+2026-11-28 14:45:24  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:45:24  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:45:24  [32mINFO[0m root               | ============================================================
+2026-11-28 14:45:24  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:45:24  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:47:39  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:47:40  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:40  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:47:40  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:47:40  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:40  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:47:40  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:47:43  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:47:43  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:43  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:47:43  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:47:43  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:43  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:47:43  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:47:47  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:47:47  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:47  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:47:47  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:47:47  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:47  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:47:47  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:47:49  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:47:50  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:50  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:47:50  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:47:50  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:50  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:47:50  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:47:52  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:47:52  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:52  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:47:52  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:47:52  [32mINFO[0m root               | ============================================================
+2026-11-28 14:47:52  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:47:52  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:48:07  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:48:08  [32mINFO[0m root               | ============================================================
+2026-11-28 14:48:08  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:48:08  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:48:08  [32mINFO[0m root               | ============================================================
+2026-11-28 14:48:08  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:48:08  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:48:21  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:48:21  [32mINFO[0m root               | ============================================================
+2026-11-28 14:48:21  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:48:21  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:48:21  [32mINFO[0m root               | ============================================================
+2026-11-28 14:48:21  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:48:21  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:49:27  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:27  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:27  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:27  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:27  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:27  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:27  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:27  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:27  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:27  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:27  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:28  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:28  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:28  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:28  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:28  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:28  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:28  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:28  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:28  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:28  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:28  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:29  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:29  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:29  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:29  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:29  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:29  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:29  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:29  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:29  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:29  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:29  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:31  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:31  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:31  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:31  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:31  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:31  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:31  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:31  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:31  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:31  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:31  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:33  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:33  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:33  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:33  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:33  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:33  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:33  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:33  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:33  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:33  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:33  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:35  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:35  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:35  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:35  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:35  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:35  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:35  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:35  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:35  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:35  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:35  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:36  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:36  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:36  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:36  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:36  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:36  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:36  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:36  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:36  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:36  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:38  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:38  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:38  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:38  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:38  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:38  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:38  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:38  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:38  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:38  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:48  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:48  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:48  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:48  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:48  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:48  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:49:48  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:49:48  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:49:48  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:49:48  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:49:48  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:50:38  [32mINFO[0m main               | PUT    /api/auth/preferences                         → 422
+2026-11-28 14:51:01  [32mINFO[0m main               | PUT    /api/auth/preferences                         → 422
+2026-11-28 14:51:05  [32mINFO[0m auth               | [user=1] Saving outreach preferences — mode=template, limit=497, llm_delay=60s
+2026-11-28 14:51:05  [32mINFO[0m main               | PUT    /api/auth/preferences                         → 200
+2026-11-28 14:51:10  [32mINFO[0m auth               | [user=1] Saving outreach preferences — mode=template, limit=500, llm_delay=60s
+2026-11-28 14:51:10  [32mINFO[0m main               | PUT    /api/auth/preferences                         → 200
+2026-11-28 14:51:12  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:51:12  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:51:12  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:51:12  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:51:12  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:51:12  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:51:12  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:51:12  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:51:12  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:51:12  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:51:12  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:51:22  [32mINFO[0m auth               | Login attempt for email=avinashlodhi58@gmail.com
+2026-11-28 14:51:22  [32mINFO[0m auth               | [user=1] Logged in successfully
+2026-11-28 14:51:22  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-28 14:51:22  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:51:22  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:51:22  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:51:22  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:51:22  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:51:22  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:51:22  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:51:22  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:51:35  [32mINFO[0m auth               | [user=1] Saving outreach preferences — mode=template, limit=10, llm_delay=60s
+2026-11-28 14:51:35  [32mINFO[0m main               | PUT    /api/auth/preferences                         → 200
+2026-11-28 14:51:43  [32mINFO[0m auth               | [user=1] Saving outreach preferences — mode=template, limit=100, llm_delay=60s
+2026-11-28 14:51:43  [32mINFO[0m main               | PUT    /api/auth/preferences                         → 200
+2026-11-28 14:52:55  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:52:55  [32mINFO[0m root               | ============================================================
+2026-11-28 14:52:55  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:52:55  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:52:55  [32mINFO[0m root               | ============================================================
+2026-11-28 14:52:55  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:52:55  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:53:12  [32mINFO[0m template           | [user=1] AI template generation requested
+2026-11-28 14:53:12  [32mINFO[0m template           | [user=1] Calling LLM for template — candidate=Avinash
+2026-11-28 14:53:12  [32mINFO[0m template_agent     | Generating AI template for candidate=Avinash, exp=1.0 years, roles=AIML Engineer, AI/GenAI Engineer, SDE
+2026-11-28 14:53:12  [36mDEBUG[0m llm_client         | LLM call — provider=gemini, model=gemini-3.5-flash, prompt_len=3614 chars
+2026-11-28 14:53:12  [32mINFO[0m google_genai.models | AFC is enabled with max remote calls: 10.
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10e33bb60>
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x10e2e83b0> server_hostname='generativelanguage.googleapis.com' timeout=None
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10e2c9d10>
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-28 14:53:12  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-28 14:54:59  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:54:59  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:54:59  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:54:59  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:54:59  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:54:59  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:54:59  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:54:59  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:54:59  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:54:59  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:54:59  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:55:03  [32mINFO[0m template           | [user=1] AI template generation requested
+2026-11-28 14:55:03  [32mINFO[0m template           | [user=1] Calling LLM for template — candidate=Avinash
+2026-11-28 14:55:03  [32mINFO[0m template_agent     | Generating AI template for candidate=Avinash, exp=1.0 years, roles=AIML Engineer, AI/GenAI Engineer, SDE
+2026-11-28 14:55:03  [36mDEBUG[0m llm_client         | LLM call — provider=gemini, model=gemini-3.5-flash, prompt_len=3614 chars
+2026-11-28 14:55:03  [32mINFO[0m google_genai.models | AFC is enabled with max remote calls: 10.
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10e472c10>
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x10e2e8a70> server_hostname='generativelanguage.googleapis.com' timeout=None
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10e321e00>
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-28 14:55:03  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-28 14:55:19  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'X-Gemini-Service-Tier', b'standard'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Sat, 28 Nov 2026 09:25:19 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=16740'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2026-11-28 14:55:19  [32mINFO[0m httpx2             | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-28 14:55:19  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-28 14:55:19  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-28 14:55:19  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-28 14:55:19  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-28 14:55:19  [36mDEBUG[0m llm_client         | JSON parsed successfully — top-level keys: ['subject', 'body']
+2026-11-28 14:55:19  [32mINFO[0m llm_client         | Gemini response received in 16.90s — keys=['subject', 'body']
+2026-11-28 14:55:19  [36mDEBUG[0m httpcore2.connection | close.started
+2026-11-28 14:55:19  [36mDEBUG[0m httpcore2.connection | close.complete
+2026-11-28 14:55:19  [32mINFO[0m template_agent     | AI template generated in 16.90s — subject='{roles} Role - {company_name} | {notice_period}…'
+2026-11-28 14:55:19  [32mINFO[0m template           | [user=1] AI template done — subject='{roles} Role - {company_name} | {notice_period}…'
+2026-11-28 14:55:19  [32mINFO[0m main               | POST   /api/template/generate                        → 200
+2026-11-28 14:55:26  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'X-Gemini-Service-Tier', b'standard'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Sat, 28 Nov 2026 09:25:26 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=134078'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2026-11-28 14:55:26  [32mINFO[0m httpx2             | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-28 14:55:26  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-28 14:55:26  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-28 14:55:26  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-28 14:55:26  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-28 14:55:26  [36mDEBUG[0m llm_client         | JSON parsed successfully — top-level keys: ['subject', 'body']
+2026-11-28 14:55:26  [32mINFO[0m llm_client         | Gemini response received in 134.76s — keys=['subject', 'body']
+2026-11-28 14:55:26  [36mDEBUG[0m httpcore2.connection | close.started
+2026-11-28 14:55:26  [36mDEBUG[0m httpcore2.connection | close.complete
+2026-11-28 14:55:26  [32mINFO[0m template_agent     | AI template generated in 134.76s — subject='{roles} Candidate for {company_name} | {notice_period}…'
+2026-11-28 14:55:26  [32mINFO[0m template           | [user=1] AI template done — subject='{roles} Candidate for {company_name} | {notice_period}…'
+2026-11-28 14:55:26  [32mINFO[0m main               | POST   /api/template/generate                        → 200
+2026-11-28 14:56:54  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 14:56:55  [32mINFO[0m root               | ============================================================
+2026-11-28 14:56:55  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 14:56:55  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 14:56:55  [32mINFO[0m root               | ============================================================
+2026-11-28 14:56:55  [32mINFO[0m main               | Initialising database …
+2026-11-28 14:56:55  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 14:58:47  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:58:47  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 14:58:47  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 14:58:47  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:58:47  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:58:47  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 14:58:47  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 14:58:47  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 14:58:47  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 14:58:47  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 14:58:47  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 14:58:54  [32mINFO[0m template           | [user=1] AI template generation requested
+2026-11-28 14:58:54  [32mINFO[0m template           | [user=1] Calling LLM for template — candidate=Avinash
+2026-11-28 14:58:54  [32mINFO[0m template_agent     | Generating AI template for candidate=Avinash, exp=1.0 years, roles=AIML Engineer, AI/GenAI Engineer, SDE
+2026-11-28 14:58:54  [36mDEBUG[0m llm_client         | LLM call — provider=gemini, model=gemini-3.5-flash, prompt_len=4849 chars
+2026-11-28 14:58:54  [32mINFO[0m google_genai.models | AFC is enabled with max remote calls: 10.
+2026-11-28 14:58:54  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2026-11-28 14:58:54  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x110236ba0>
+2026-11-28 14:58:54  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x1101f43b0> server_hostname='generativelanguage.googleapis.com' timeout=None
+2026-11-28 14:58:55  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x1101c1bd0>
+2026-11-28 14:58:55  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-28 14:58:55  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-28 14:58:55  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-28 14:58:55  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-28 14:58:55  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-28 14:59:25  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'X-Gemini-Service-Tier', b'standard'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Sat, 28 Nov 2026 09:29:25 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=30095'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2026-11-28 14:59:25  [32mINFO[0m httpx2             | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-28 14:59:25  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-28 14:59:25  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-28 14:59:25  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-28 14:59:25  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-28 14:59:25  [36mDEBUG[0m llm_client         | JSON parsed successfully — top-level keys: ['subject', 'body']
+2026-11-28 14:59:25  [32mINFO[0m llm_client         | Gemini response received in 30.61s — keys=['subject', 'body']
+2026-11-28 14:59:25  [36mDEBUG[0m httpcore2.connection | close.started
+2026-11-28 14:59:25  [36mDEBUG[0m httpcore2.connection | close.complete
+2026-11-28 14:59:25  [32mINFO[0m template_agent     | AI template generated in 30.61s — subject='{roles} ({experience} | {notice_period}) — {company_name}…'
+2026-11-28 14:59:25  [32mINFO[0m template           | [user=1] AI template done — subject='{roles} ({experience} | {notice_period}) — {company_name}…'
+2026-11-28 14:59:25  [32mINFO[0m main               | POST   /api/template/generate                        → 200
+2026-11-28 15:11:46  [32mINFO[0m template           | [user=1] AI template generation requested
+2026-11-28 15:11:46  [32mINFO[0m template           | [user=1] Calling LLM for template — candidate=Avinash
+2026-11-28 15:11:46  [32mINFO[0m template_agent     | Generating AI template for candidate=Avinash, exp=1.0 years, roles=AIML Engineer, AI/GenAI Engineer, SDE
+2026-11-28 15:11:46  [36mDEBUG[0m llm_client         | LLM call — provider=gemini, model=gemini-3.5-flash, prompt_len=4849 chars
+2026-11-28 15:11:46  [32mINFO[0m google_genai.models | AFC is enabled with max remote calls: 10.
+2026-11-28 15:11:46  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2026-11-28 15:11:47  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x11037c7d0>
+2026-11-28 15:11:47  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x1101f4710> server_hostname='generativelanguage.googleapis.com' timeout=None
+2026-11-28 15:11:47  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x110214e90>
+2026-11-28 15:11:47  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-28 15:11:47  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-28 15:11:47  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-28 15:11:47  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-28 15:11:47  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-28 15:11:58  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'X-Gemini-Service-Tier', b'standard'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Sat, 28 Nov 2026 09:41:58 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=9992'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2026-11-28 15:11:58  [32mINFO[0m httpx2             | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-28 15:11:58  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-28 15:11:58  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-28 15:11:58  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-28 15:11:58  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-28 15:11:58  [36mDEBUG[0m llm_client         | JSON parsed successfully — top-level keys: ['subject', 'body']
+2026-11-28 15:11:58  [32mINFO[0m llm_client         | Gemini response received in 11.75s — keys=['subject', 'body']
+2026-11-28 15:11:58  [36mDEBUG[0m httpcore2.connection | close.started
+2026-11-28 15:11:58  [36mDEBUG[0m httpcore2.connection | close.complete
+2026-11-28 15:11:58  [32mINFO[0m template_agent     | AI template generated in 11.75s — subject='{company_name} | {roles} — {experience} ({notice_period})…'
+2026-11-28 15:11:58  [32mINFO[0m template           | [user=1] AI template done — subject='{company_name} | {roles} — {experience} ({notice_period})…'
+2026-11-28 15:11:58  [32mINFO[0m main               | POST   /api/template/generate                        → 200
+2026-11-28 15:15:37  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:15:37  [32mINFO[0m root               | ============================================================
+2026-11-28 15:15:37  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:15:37  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:15:37  [32mINFO[0m root               | ============================================================
+2026-11-28 15:15:37  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:15:37  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:15:38  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:15:39  [32mINFO[0m root               | ============================================================
+2026-11-28 15:15:39  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:15:39  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:15:39  [32mINFO[0m root               | ============================================================
+2026-11-28 15:15:39  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:15:39  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:15:56  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:15:57  [32mINFO[0m root               | ============================================================
+2026-11-28 15:15:57  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:15:57  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:15:57  [32mINFO[0m root               | ============================================================
+2026-11-28 15:15:57  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:15:57  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:16:14  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:16:14  [32mINFO[0m root               | ============================================================
+2026-11-28 15:16:14  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:16:14  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:16:14  [32mINFO[0m root               | ============================================================
+2026-11-28 15:16:14  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:16:14  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:16:26  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:16:26  [32mINFO[0m root               | ============================================================
+2026-11-28 15:16:26  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:16:26  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:16:26  [32mINFO[0m root               | ============================================================
+2026-11-28 15:16:26  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:16:26  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:16:30  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 15:16:30  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 15:16:30  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 15:16:30  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 15:16:30  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 15:16:30  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 15:16:30  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 15:16:30  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 15:16:30  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 15:16:30  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 15:17:59  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 15:17:59  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 15:17:59  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 15:17:59  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 15:17:59  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 15:17:59  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 15:17:59  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 15:17:59  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 15:17:59  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 15:17:59  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 15:17:59  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 15:18:20  [32mINFO[0m template           | [user=1] AI template generation requested (custom_instruction=False)
+2026-11-28 15:18:20  [32mINFO[0m template           | [user=1] Calling LLM for template — candidate=Avinash
+2026-11-28 15:18:20  [32mINFO[0m template_agent     | Generating AI template for candidate=Avinash, exp=1.0 years, roles=AIML Engineer, AI/GenAI Engineer, SDE, has_user_instruction=False
+2026-11-28 15:18:20  [36mDEBUG[0m llm_client         | LLM call — provider=gemini, model=gemini-3.5-flash, prompt_len=4849 chars
+2026-11-28 15:18:20  [32mINFO[0m google_genai.models | AFC is enabled with max remote calls: 10.
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10e59e900>
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x10e55c560> server_hostname='generativelanguage.googleapis.com' timeout=None
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10e559310>
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-28 15:18:20  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-28 15:18:35  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'X-Gemini-Service-Tier', b'standard'), (b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Sat, 28 Nov 2026 09:48:34 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=13961'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+2026-11-28 15:18:35  [32mINFO[0m httpx2             | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-11-28 15:18:35  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-28 15:18:35  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-28 15:18:35  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-28 15:18:35  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-28 15:18:35  [36mDEBUG[0m llm_client         | JSON parsed successfully — top-level keys: ['subject', 'body']
+2026-11-28 15:18:35  [32mINFO[0m llm_client         | Gemini response received in 14.77s — keys=['subject', 'body']
+2026-11-28 15:18:35  [36mDEBUG[0m httpcore2.connection | close.started
+2026-11-28 15:18:35  [36mDEBUG[0m httpcore2.connection | close.complete
+2026-11-28 15:18:35  [32mINFO[0m template_agent     | AI template generated in 14.78s — subject='{company_name} | {roles} — {experience} ({notice_period})…'
+2026-11-28 15:18:35  [32mINFO[0m template           | [user=1] AI template done — subject='{company_name} | {roles} — {experience} ({notice_period})…'
+2026-11-28 15:18:35  [32mINFO[0m main               | POST   /api/template/generate                        → 200
+2026-11-28 15:20:59  [32mINFO[0m auth               | [user=1] App Password reveal requested
+2026-11-28 15:20:59  [32mINFO[0m main               | GET    /api/auth/mail-settings/reveal                → 200
+2026-11-28 15:53:49  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:53:49  [32mINFO[0m root               | ============================================================
+2026-11-28 15:53:49  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:53:49  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:53:49  [32mINFO[0m root               | ============================================================
+2026-11-28 15:53:49  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:53:49  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:53:51  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:53:51  [32mINFO[0m root               | ============================================================
+2026-11-28 15:53:51  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:53:51  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:53:51  [32mINFO[0m root               | ============================================================
+2026-11-28 15:53:51  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:53:51  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:53:53  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:53:53  [32mINFO[0m root               | ============================================================
+2026-11-28 15:53:53  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:53:53  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:53:53  [32mINFO[0m root               | ============================================================
+2026-11-28 15:53:53  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:53:53  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:56:20  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:56:30  [32mINFO[0m root               | ============================================================
+2026-11-28 15:56:30  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:56:30  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:56:30  [32mINFO[0m root               | ============================================================
+2026-11-28 15:56:30  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:56:30  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:56:52  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 15:56:53  [32mINFO[0m root               | ============================================================
+2026-11-28 15:56:53  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:56:53  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:56:53  [32mINFO[0m root               | ============================================================
+2026-11-28 15:56:53  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:56:53  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:57:00  [32mINFO[0m root               | ============================================================
+2026-11-28 15:57:00  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 15:57:00  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 15:57:00  [32mINFO[0m root               | ============================================================
+2026-11-28 15:57:00  [32mINFO[0m main               | Initialising database …
+2026-11-28 15:57:00  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 15:57:36  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 15:57:36  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 15:57:36  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 15:57:36  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 15:57:36  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 15:57:36  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 15:57:36  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 15:57:36  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 15:57:36  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 15:57:36  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 15:57:36  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 15:57:40  [32mINFO[0m template           | [user=1] AI template generation requested (custom_instruction=False)
+2026-11-28 15:57:40  [32mINFO[0m template           | [user=1] Calling LLM for template — candidate=Avinash
+2026-11-28 15:57:40  [32mINFO[0m template_agent     | Generating AI template for candidate=Avinash, exp=1.0 years, roles=AIML Engineer, AI/GenAI Engineer, SDE, has_user_instruction=False
+2026-11-28 15:57:40  [36mDEBUG[0m llm_client         | LLM call — provider=deepinfra, model=google/gemini-2.5-pro, prompt_len=5981 chars
+2026-11-28 15:57:41  [36mDEBUG[0m openai._base_client | Building HTTP request: method=POST retries_taken=0
+2026-11-28 15:57:41  [36mDEBUG[0m openai._base_client | Sending HTTP Request: POST
+2026-11-28 15:57:41  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='api.deepinfra.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-11-28 15:57:41  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10e506120>
+2026-11-28 15:57:41  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x10e2eb4a0> server_hostname='api.deepinfra.com' timeout=5.0
+2026-11-28 15:57:42  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x10e482ad0>
+2026-11-28 15:57:42  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-28 15:57:42  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-28 15:57:42  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-28 15:57:42  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-28 15:57:42  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-28 15:58:28  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 10:28:28 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Vary', b'Accept-Encoding'), (b'server', b'uvicorn'), (b'x-robots-tag', b'noindex'), (b'x-request-id', b'RTUQh9J1utvAdgYuPPutUl7J'), (b'Content-Encoding', b'gzip')])
+2026-11-28 15:58:28  [32mINFO[0m httpx2             | HTTP Request: POST https://api.deepinfra.com/v1/openai/chat/completions "HTTP/1.1 200 OK"
+2026-11-28 15:58:28  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-28 15:58:28  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-28 15:58:28  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-28 15:58:28  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-28 15:58:28  [36mDEBUG[0m openai._base_client | HTTP Response: POST 200
+2026-11-28 15:58:28  [36mDEBUG[0m openai._base_client | request_id: RTUQh9J1utvAdgYuPPutUl7J
+2026-11-28 15:58:28  [36mDEBUG[0m llm_client         | JSON parsed successfully — top-level keys: ['subject', 'body']
+2026-11-28 15:58:28  [32mINFO[0m llm_client         | DeepInfra (google/gemini-2.5-pro) response received in 48.20s — keys=['subject', 'body']
+2026-11-28 15:58:28  [32mINFO[0m template_agent     | AI template generated in 48.20s — subject='Inquiry: {roles} opportunities…'
+2026-11-28 15:58:28  [32mINFO[0m template           | [user=1] AI template done — subject='Inquiry: {roles} opportunities…'
+2026-11-28 15:58:28  [32mINFO[0m main               | POST   /api/template/generate                        → 200

@@ -35,9 +35,9 @@ def _get_worksheet(sheet_url_or_id: str, worksheet_name: Optional[str] = None):
 
 
 def sync_from_google_sheet(
-    sheet_url_or_id: str, worksheet_name: Optional[str] = None
+    sheet_url_or_id: str, user_id: int, worksheet_name: Optional[str] = None
 ) -> Tuple[int, int, int]:
-    """Read rows from Google Sheet and upsert into SQLite. Returns (valid, inserted, skipped)."""
+    """Read rows from Google Sheet and upsert into SQLite for user_id. Returns (valid, inserted, skipped)."""
     ws = _get_worksheet(sheet_url_or_id, worksheet_name)
     records = ws.get_all_records()
 
@@ -53,7 +53,7 @@ def sync_from_google_sheet(
     for item in normalized:
         item["sheet_row_index"] = email_to_row.get(item["email"])
 
-    inserted, skipped = upsert_leads(normalized, source="google_sheet")
+    inserted, skipped = upsert_leads(normalized, user_id=user_id, source="google_sheet")
     return len(normalized), inserted, skipped
 
 
