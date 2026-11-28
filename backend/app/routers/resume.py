@@ -40,7 +40,7 @@ def get_profile(current_user: dict = Depends(get_current_user)):
     logger.debug("[user=%s] Fetching resume profile", current_user["id"])
     with get_db() as conn:
         row = conn.execute(
-            "SELECT * FROM candidate_profiles WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+            "SELECT * FROM candidate_profiles WHERE user_id = %s ORDER BY id DESC LIMIT 1",
             (current_user["id"],),
         ).fetchone()
     if row:
@@ -91,7 +91,8 @@ async def upload_resume(
                 user_id, full_name, email, phone, total_experience_years,
                 target_roles, skills_json, highlights_json,
                 notice_period, summary, resume_filename, resume_path, raw_text
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
             """,
             (
                 current_user["id"],
@@ -109,7 +110,7 @@ async def upload_resume(
                 raw_text,
             ),
         )
-        profile.id = cur.lastrowid
+        profile.id = cur.fetchone()["id"]
 
     logger.info("[user=%s] Resume profile saved to DB (profile_id=%s)", current_user["id"], profile.id)
     return profile
@@ -124,7 +125,7 @@ def update_profile(
     logger.info("[user=%s] Updating candidate profile", current_user["id"])
     with get_db() as conn:
         row = conn.execute(
-            "SELECT * FROM candidate_profiles WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+            "SELECT * FROM candidate_profiles WHERE user_id = %s ORDER BY id DESC LIMIT 1",
             (current_user["id"],),
         ).fetchone()
         if not row:
@@ -138,10 +139,10 @@ def update_profile(
         conn.execute(
             """
             UPDATE candidate_profiles
-            SET full_name = ?, email = ?, phone = ?, total_experience_years = ?,
-                target_roles = ?, skills_json = ?, highlights_json = ?,
-                notice_period = ?, summary = ?, updated_at = CURRENT_TIMESTAMP
-            WHERE id = ? AND user_id = ?
+            SET full_name = %s, email = %s, phone = %s, total_experience_years = %s,
+                target_roles = %s, skills_json = %s, highlights_json = %s,
+                notice_period = %s, summary = %s, updated_at = CURRENT_TIMESTAMP
+            WHERE id = %s AND user_id = %s
             """,
             (
                 updated.full_name,

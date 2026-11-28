@@ -62,7 +62,7 @@ def register(payload: UserRegisterRequest):
 
     pw_hash = hash_password(payload.password)
     with get_db() as conn:
-        existing = conn.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
+        existing = conn.execute("SELECT id FROM users WHERE email = %s", (email,)).fetchone()
         if existing:
             logger.warning("Register rejected — email already exists: %s", email)
             raise HTTPException(status_code=409, detail="An account with this email already exists.")
@@ -70,12 +70,13 @@ def register(payload: UserRegisterRequest):
         cur = conn.execute(
             """
             INSERT INTO users (email, password_hash, full_name, sender_name, smtp_user)
-            VALUES (?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s)
+            RETURNING id
             """,
             (email, pw_hash, payload.full_name.strip(), payload.full_name.strip(), email),
         )
-        user_id = cur.lastrowid
-        row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        user_id = cur.fetchone()["id"]
+        row = conn.execute("SELECT * FROM users WHERE id = %s", (user_id,)).fetchone()
 
     logger.info("[user=%s] Account created successfully: %s", user_id, email)
     token = create_access_token(user_id, email)
@@ -88,7 +89,7 @@ def login(payload: UserLoginRequest):
     email = payload.email.strip().lower()
     logger.info("Login attempt for email=%s", email)
     with get_db() as conn:
-        row = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+        row = conn.execute("SELECT * FROM users WHERE email = %s", (email,)).fetchone()
 
     if not row or not verify_password(payload.password, row["password_hash"]):
         logger.warning("Login failed — wrong credentials for email=%s", email)
@@ -133,9 +134,9 @@ def update_mail_settings(
         conn.execute(
             """
             UPDATE users
-            SET sender_name = ?, smtp_user = ?, smtp_password_enc = ?,
-                smtp_host = ?, smtp_port = ?, imap_host = ?, imap_port = ?
-            WHERE id = ?
+            SET sender_name = %s, smtp_user = %s, smtp_password_enc = %s,
+                smtp_host = %s, smtp_port = %s, imap_host = %s, imap_port = %s
+            WHERE id = %s
             """,
             (
                 payload.sender_name.strip(),
@@ -149,7 +150,7 @@ def update_mail_settings(
             ),
         )
         row = conn.execute(
-            "SELECT * FROM users WHERE id = ?", (current_user["id"],)
+            "SELECT * FROM users WHERE id = %s", (current_user["id"],)
         ).fetchone()
 
     logger.info("[user=%s] Mail settings saved — smtp=%s", current_user["id"], smtp_user)
@@ -181,8 +182,8 @@ def update_outreach_preferences(
         conn.execute(
             """
             UPDATE users
-            SET outreach_mode = ?, queue_limit = ?, llm_delay_seconds = ?, custom_note = ?
-            WHERE id = ?
+            SET outreach_mode = %s, queue_limit = %s, llm_delay_seconds = %s, custom_note = %s
+            WHERE id = %s
             """,
             (
                 mode,
@@ -193,6 +194,6 @@ def update_outreach_preferences(
             ),
         )
         row = conn.execute(
-            "SELECT * FROM users WHERE id = ?", (current_user["id"],)
+            "SELECT * FROM users WHERE id = %s", (current_user["id"],)
         ).fetchone()
     return _to_public_user(dict(row))

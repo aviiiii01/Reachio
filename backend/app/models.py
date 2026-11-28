@@ -1,6 +1,7 @@
 """Pydantic schemas for requests, responses, and agent outputs."""
 
-from typing import List, Optional
+from datetime import datetime
+from typing import List, Optional, Union
 from pydantic import BaseModel, Field
 
 
@@ -114,8 +115,8 @@ class HRLead(BaseModel):
     status: str = "Pending"
     draft_subject: str = ""
     draft_body: str = ""
-    sent_at: Optional[str] = None
-    replied_at: Optional[str] = None
+    sent_at: Optional[Union[datetime, str]] = None
+    replied_at: Optional[Union[datetime, str]] = None
     error_message: str = ""
 
 

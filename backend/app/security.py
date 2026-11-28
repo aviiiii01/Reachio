@@ -96,7 +96,7 @@ def get_current_user(
         ) from exc
 
     with get_db() as conn:
-        row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        row = conn.execute("SELECT * FROM users WHERE id = %s", (user_id,)).fetchone()
     if not row:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

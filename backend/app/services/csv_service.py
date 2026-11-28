@@ -76,7 +76,7 @@ def upsert_leads(
     with get_db() as conn:
         for item in leads:
             existing = conn.execute(
-                "SELECT id FROM hr_leads WHERE user_id = ? AND email = ?",
+                "SELECT id FROM hr_leads WHERE user_id = %s AND email = %s",
                 (user_id, item["email"]),
             ).fetchone()
             if existing:
@@ -87,7 +87,7 @@ def upsert_leads(
                 INSERT INTO hr_leads (
                     user_id, hr_name, company_name, email, phone, company_type,
                     source, sheet_row_index, status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Pending')
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'Pending')
                 """,
                 (
                     user_id,
@@ -130,7 +130,7 @@ def export_leads_to_csv(user_id: int) -> Path:
             SELECT id, hr_name, company_name, email, phone, company_type,
                    source, status, draft_subject, sent_at, replied_at, error_message
             FROM hr_leads
-            WHERE user_id = ?
+            WHERE user_id = %s
             ORDER BY id ASC
             """,
             (user_id,),

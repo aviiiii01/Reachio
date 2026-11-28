@@ -21,7 +21,7 @@ def list_leads(current_user: dict = Depends(get_current_user)):
     """Return all HR leads belonging to the authenticated user."""
     with get_db() as conn:
         rows = conn.execute(
-            "SELECT * FROM hr_leads WHERE user_id = ? ORDER BY id ASC",
+            "SELECT * FROM hr_leads WHERE user_id = %s ORDER BY id ASC",
             (current_user["id"],),
         ).fetchall()
     logger.debug("[user=%s] Listed %d leads", current_user["id"], len(rows))
@@ -118,7 +118,7 @@ def delete_lead(
     logger.info("[user=%s] Deleting lead_id=%d", current_user["id"], lead_id)
     with get_db() as conn:
         cur = conn.execute(
-            "DELETE FROM hr_leads WHERE id = ? AND user_id = ?",
+            "DELETE FROM hr_leads WHERE id = %s AND user_id = %s",
             (lead_id, current_user["id"]),
         )
         if cur.rowcount == 0:
