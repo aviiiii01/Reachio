@@ -1,7 +1,9 @@
 """Application configuration loaded from environment variables and .env."""
 
+import json
 from pathlib import Path
-from typing import List
+from typing import Any
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -61,11 +63,21 @@ class Settings(BaseSettings):
     app_encryption_key: str = ""
     jwt_expire_hours: int = 72
 
-    # CORS
-    cors_origins: List[str] = [
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ]
+    # CORS — stored as raw string; parsed by main.py at startup.
+    # Accepts a JSON array OR comma-separated list:
+    #   ["https://app.vercel.app","http://localhost:5173"]
+    #   https://app.vercel.app,http://localhost:5173
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, v: Any) -> str:
+        """Accept list, JSON array, comma-separated, or empty — always return str."""
+        if isinstance(v, list):
+            return ",".join(str(x) for x in v)
+        if isinstance(v, str):
+            return v.strip()
+        return ""
 
 
 settings = Settings()

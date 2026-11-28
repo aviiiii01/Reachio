@@ -1,7 +1,9 @@
 """FastAPI application entry point (pure REST API backend)."""
 
+import json
 import logging
 from contextlib import asynccontextmanager
+from typing import List
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,6 +27,21 @@ async def lifespan(app: FastAPI):
     logger.info("Server shutting down. Goodbye.")
 
 
+def _parse_cors_origins(raw: str) -> List[str]:
+    """Parse cors_origins string — JSON array or comma-separated."""
+    _default = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    raw = (raw or "").strip()
+    if not raw:
+        return _default
+    try:
+        parsed = json.loads(raw)
+        if isinstance(parsed, list):
+            return parsed or _default
+    except json.JSONDecodeError:
+        pass
+    return [o.strip() for o in raw.split(",") if o.strip()] or _default
+
+
 app = FastAPI(
     title="HR Outreach Mail Agent API",
     description="REST API for Resume Parsing, HR Lead Ingestion (Sheets/CSV), and Personalized Outreach.",
@@ -34,7 +51,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=_parse_cors_origins(settings.cors_origins),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -59,6 +76,13 @@ app.include_router(resume.router)
 app.include_router(leads.router)
 app.include_router(campaigns.router)
 app.include_router(template.router)
+
+
+@app.get("/")
+@app.head("/")
+def root():
+    """Root probe endpoint."""
+    return {"service": "reachio-backend", "status": "ok"}
 
 
 @app.get("/health")
