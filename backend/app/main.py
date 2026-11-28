@@ -3,7 +3,6 @@
 import json
 import logging
 import os
-import time
 from contextlib import asynccontextmanager
 from typing import List
 
@@ -93,73 +92,5 @@ def root():
 
 @app.get("/health")
 def health_check():
-    """
-    Comprehensive health check — reports DB connectivity, LLM config,
-    SMTP config, and CORS origins currently active.
-    Returns HTTP 200 when healthy, HTTP 503 if the DB is unreachable.
-    """
-    from app.database import get_db
-
-    start = time.monotonic()
-
-    # ── Database check ────────────────────────────────────────────────────────
-    db_status = "ok"
-    db_error: str | None = None
-    try:
-        with get_db() as conn:
-            conn.execute("SELECT 1")
-    except Exception as exc:
-        db_status = "error"
-        db_error = str(exc)
-
-    db_latency_ms = round((time.monotonic() - start) * 1000, 1)
-
-    # ── LLM config check (key present, not connecting) ────────────────────────
-    llm_ok = bool(
-        settings.deepinfra_api_key
-        if settings.llm_provider == "deepinfra"
-        else settings.openai_api_key
-    )
-
-    # ── SMTP config check (creds present, not connecting) ─────────────────────
-    smtp_ok = bool(settings.smtp_user and settings.smtp_password)
-
-    # ── Active CORS origins ───────────────────────────────────────────────────
-    active_cors = _get_cors_origins()
-
-    healthy = db_status == "ok"
-
-    payload = {
-        "status": "ok" if healthy else "degraded",
-        "version": "2.0.0",
-        "checks": {
-            "database": {
-                "status": db_status,
-                "latency_ms": db_latency_ms,
-                **({"error": db_error} if db_error else {}),
-            },
-            "llm": {
-                "provider": settings.llm_provider,
-                "model": settings.llm_model,
-                "key_present": llm_ok,
-            },
-            "smtp": {
-                "host": settings.smtp_host,
-                "user": settings.smtp_user or "(not set)",
-                "configured": smtp_ok,
-            },
-        },
-        "config": {
-            "dry_run": settings.dry_run,
-            "daily_send_limit": settings.daily_send_limit,
-            "cors_origins": active_cors,
-        },
-    }
-
-    logger.info("Health check → %s  (db latency %s ms)", payload["status"], db_latency_ms)
-
-    if not healthy:
-        from fastapi.responses import JSONResponse
-        return JSONResponse(status_code=503, content=payload)
-
-    return payload
+    """Health check endpoint for Render uptime monitoring."""
+    return {"status": "ok"}
