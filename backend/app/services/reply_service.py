@@ -19,7 +19,7 @@ def check_hr_replies(user_id: int, smtp_config: SMTPConfig) -> List[str]:
 
     with get_db() as conn:
         sent_rows = conn.execute(
-            "SELECT id, email FROM hr_leads WHERE user_id = ? AND status = 'Sent'",
+            "SELECT id, email FROM hr_leads WHERE user_id = %s AND status = 'Sent'",
             (user_id,),
         ).fetchall()
 
@@ -49,7 +49,7 @@ def check_hr_replies(user_id: int, smtp_config: SMTPConfig) -> List[str]:
                         """
                         UPDATE hr_leads
                         SET status = 'Replied', replied_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
-                        WHERE id = ? AND user_id = ?
+                        WHERE id = %s AND user_id = %s
                         """,
                         (lead_id, user_id),
                     )

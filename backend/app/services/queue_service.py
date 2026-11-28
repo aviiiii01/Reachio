@@ -166,7 +166,7 @@ class OutreachQueueManager:
 
                     with get_db() as conn:
                         row = conn.execute(
-                            "SELECT * FROM hr_leads WHERE id = ? AND user_id = ?",
+                            "SELECT * FROM hr_leads WHERE id = %s AND user_id = %s",
                             (lead_id, self.user_id),
                         ).fetchone()
 
@@ -204,9 +204,9 @@ class OutreachQueueManager:
                                 conn.execute(
                                     """
                                     UPDATE hr_leads
-                                    SET draft_subject = ?, draft_body = ?, status = 'Drafted',
+                                    SET draft_subject = %s, draft_body = %s, status = 'Drafted',
                                         updated_at = CURRENT_TIMESTAMP
-                                    WHERE id = ? AND user_id = ?
+                                    WHERE id = %s AND user_id = %s
                                     """,
                                     (lead.draft_subject, lead.draft_body, lead.id, self.user_id),
                                 )
@@ -235,16 +235,16 @@ class OutreachQueueManager:
                             conn.execute(
                                 """
                                 UPDATE hr_leads
-                                SET status = ?, sent_at = CURRENT_TIMESTAMP, error_message = '',
+                                SET status = %s, sent_at = CURRENT_TIMESTAMP, error_message = '',
                                     updated_at = CURRENT_TIMESTAMP
-                                WHERE id = ? AND user_id = ?
+                                WHERE id = %s AND user_id = %s
                                 """,
                                 (new_status, lead.id, self.user_id),
                             )
                             conn.execute(
                                 """
                                 INSERT INTO send_logs (user_id, lead_id, recipient_email, subject, dry_run, status, detail)
-                                VALUES (?, ?, ?, ?, ?, ?, ?)
+                                VALUES (%s, %s, %s, %s, %s, %s, %s)
                                 """,
                                 (
                                     self.user_id,
@@ -289,8 +289,8 @@ class OutreachQueueManager:
                             conn.execute(
                                 """
                                 UPDATE hr_leads
-                                SET status = 'Failed', error_message = ?, updated_at = CURRENT_TIMESTAMP
-                                WHERE id = ? AND user_id = ?
+                                SET status = 'Failed', error_message = %s, updated_at = CURRENT_TIMESTAMP
+                                WHERE id = %s AND user_id = %s
                                 """,
                                 (str(exc), lead.id, self.user_id),
                             )

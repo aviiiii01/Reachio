@@ -32,7 +32,7 @@ router = APIRouter(prefix="/api/campaigns", tags=["campaigns"])
 def _get_latest_profile(user_id: int) -> CandidateProfile:
     with get_db() as conn:
         row = conn.execute(
-            "SELECT * FROM candidate_profiles WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+            "SELECT * FROM candidate_profiles WHERE user_id = %s ORDER BY id DESC LIMIT 1",
             (user_id,),
         ).fetchone()
     if not row:
@@ -85,14 +85,14 @@ def generate_drafts(
 
     with get_db() as conn:
         if payload.lead_ids:
-            placeholders = ",".join("?" for _ in payload.lead_ids)
+            placeholders = ",".join("%s" for _ in payload.lead_ids)
             rows = conn.execute(
-                f"SELECT * FROM hr_leads WHERE user_id = ? AND id IN ({placeholders})",
+                f"SELECT * FROM hr_leads WHERE user_id = %s AND id IN ({placeholders})",
                 [user_id, *payload.lead_ids],
             ).fetchall()
         else:
             rows = conn.execute(
-                "SELECT * FROM hr_leads WHERE user_id = ? AND status = 'Pending'",
+                "SELECT * FROM hr_leads WHERE user_id = %s AND status = 'Pending'",
                 (user_id,),
             ).fetchall()
 
@@ -126,8 +126,8 @@ def generate_drafts(
             conn.execute(
                 """
                 UPDATE hr_leads
-                SET draft_subject = ?, draft_body = ?, status = 'Drafted', updated_at = CURRENT_TIMESTAMP
-                WHERE id = ? AND user_id = ?
+                SET draft_subject = %s, draft_body = %s, status = 'Drafted', updated_at = CURRENT_TIMESTAMP
+                WHERE id = %s AND user_id = %s
                 """,
                 (draft["subject"], draft["body"], lead.id, user_id),
             )
@@ -149,8 +149,8 @@ def update_draft(
         cur = conn.execute(
             """
             UPDATE hr_leads
-            SET draft_subject = ?, draft_body = ?, status = 'Drafted', updated_at = CURRENT_TIMESTAMP
-            WHERE id = ? AND user_id = ?
+            SET draft_subject = %s, draft_body = %s, status = 'Drafted', updated_at = CURRENT_TIMESTAMP
+            WHERE id = %s AND user_id = %s
             """,
             (payload.draft_subject, payload.draft_body, lead_id, current_user["id"]),
         )
@@ -214,14 +214,14 @@ def start_queue(
 
     with get_db() as conn:
         if payload.lead_ids:
-            placeholders = ",".join("?" for _ in payload.lead_ids)
+            placeholders = ",".join("%s" for _ in payload.lead_ids)
             rows = conn.execute(
-                f"SELECT id FROM hr_leads WHERE user_id = ? AND id IN ({placeholders}) ORDER BY id ASC",
+                f"SELECT id FROM hr_leads WHERE user_id = %s AND id IN ({placeholders}) ORDER BY id ASC",
                 [user_id, *payload.lead_ids],
             ).fetchall()
         else:
             rows = conn.execute(
-                "SELECT id FROM hr_leads WHERE user_id = ? AND status IN ('Pending','Drafted','Failed') ORDER BY id ASC",
+                "SELECT id FROM hr_leads WHERE user_id = %s AND status IN ('Pending','Drafted','Failed') ORDER BY id ASC",
                 (user_id,),
             ).fetchall()
 
@@ -285,7 +285,7 @@ def get_logs(current_user: dict = Depends(get_current_user)):
     logger.debug("[user=%s] Fetching send logs", current_user["id"])
     with get_db() as conn:
         rows = conn.execute(
-            "SELECT * FROM send_logs WHERE user_id = ? ORDER BY id DESC LIMIT 100",
+            "SELECT * FROM send_logs WHERE user_id = %s ORDER BY id DESC LIMIT 100",
             (current_user["id"],),
         ).fetchall()
     return [dict(r) for r in rows]

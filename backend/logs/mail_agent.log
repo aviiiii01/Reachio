@@ -678,3 +678,115 @@
 2026-11-28 16:29:48  [32mINFO[0m main               | Initialising database …
 2026-11-28 16:29:48  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
 2026-11-28 16:29:50  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 16:40:10  [32mINFO[0m root               | ============================================================
+2026-11-28 16:40:10  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 16:40:10  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 16:40:10  [32mINFO[0m root               | ============================================================
+2026-11-28 16:40:10  [32mINFO[0m main               | Initialising database …
+2026-11-28 16:40:10  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 16:40:40  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 16:40:40  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 16:40:40  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 16:40:40  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 16:40:40  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 16:40:40  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 16:40:40  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 16:40:40  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 16:40:40  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 16:40:40  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 16:40:40  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 16:40:40  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 16:40:40  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 16:40:40  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 16:40:40  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 16:40:40  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 16:40:40  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 16:40:40  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 16:40:40  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 16:40:40  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 16:40:40  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 16:40:44  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 16:40:44  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 16:40:44  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 16:40:44  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 16:40:44  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 16:40:44  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 16:40:44  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 16:40:44  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 16:40:44  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 16:40:44  [36mDEBUG[0m resume             | [user=1] Profile found: AvinashLodhi.pdf
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 16:40:44  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 16:48:22  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 17:01:09  [32mINFO[0m root               | ============================================================
+2026-11-28 17:01:09  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 17:01:09  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 17:01:09  [32mINFO[0m root               | ============================================================
+2026-11-28 17:01:09  [32mINFO[0m main               | Initialising database …
+2026-11-28 17:01:09  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 17:01:16  [32mINFO[0m main               | GET    /api/auth/me                                  → 401
+2026-11-28 17:01:16  [32mINFO[0m main               | GET    /api/auth/me                                  → 401
+2026-11-28 17:01:28  [32mINFO[0m auth               | Login attempt for email=avinashlodhi58@gmail.com
+2026-11-28 17:01:28  [33mWARNING[0m auth               | Login failed — wrong credentials for email=avinashlodhi58@gmail.com
+2026-11-28 17:01:28  [32mINFO[0m main               | POST   /api/auth/login                               → 401
+2026-11-28 17:01:43  [32mINFO[0m auth               | Register attempt for email=avinashlodhi0000001@gmail.com
+2026-11-28 17:01:43  [32mINFO[0m auth               | [user=1] Account created successfully: avinashlodhi0000001@gmail.com
+2026-11-28 17:01:43  [32mINFO[0m main               | POST   /api/auth/register                            → 200
+2026-11-28 17:01:43  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 17:01:43  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 17:01:43  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 17:01:43  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 17:01:43  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-28 17:01:43  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 17:01:43  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 17:01:43  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 17:03:41  [32mINFO[0m auth               | [user=1] Saving outreach preferences — mode=template, limit=70, llm_delay=60s
+2026-11-28 17:03:41  [32mINFO[0m main               | PUT    /api/auth/preferences                         → 200
+2026-11-28 17:03:57  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 17:03:57  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-28 17:03:57  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 17:03:57  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 17:03:57  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-28 17:03:57  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 17:03:57  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-28 17:03:57  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-28 17:03:57  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-28 17:03:57  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-28 17:03:57  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-28 18:16:33  [32mINFO[0m main               | Server shutting down. Goodbye.

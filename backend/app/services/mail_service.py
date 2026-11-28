@@ -50,8 +50,8 @@ def _today_sent_count(user_id: int) -> int:
         row = conn.execute(
             """
             SELECT COUNT(*) AS cnt FROM send_logs
-            WHERE user_id = ? AND dry_run = 0 AND status = 'Sent'
-              AND DATE(created_at) = DATE('now')
+            WHERE user_id = %s AND dry_run = 0 AND status = 'Sent'
+              AND DATE(created_at) = CURRENT_DATE
             """,
             (user_id,),
         ).fetchone()
@@ -240,7 +240,7 @@ def send_batch(
 
             with get_db() as conn:
                 lead = conn.execute(
-                    "SELECT * FROM hr_leads WHERE id = ? AND user_id = ?",
+                    "SELECT * FROM hr_leads WHERE id = %s AND user_id = %s",
                     (lead_id, user_id),
                 ).fetchone()
 
@@ -279,15 +279,15 @@ def send_batch(
                     conn.execute(
                         """
                         UPDATE hr_leads
-                        SET status = ?, sent_at = CURRENT_TIMESTAMP, error_message = '', updated_at = CURRENT_TIMESTAMP
-                        WHERE id = ? AND user_id = ?
+                        SET status = %s, sent_at = CURRENT_TIMESTAMP, error_message = '', updated_at = CURRENT_TIMESTAMP
+                        WHERE id = %s AND user_id = %s
                         """,
                         (new_status, lead_id, user_id),
                     )
                     conn.execute(
                         """
                         INSERT INTO send_logs (user_id, lead_id, recipient_email, subject, dry_run, status, detail)
-                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s)
                         """,
                         (
                             user_id,
@@ -325,15 +325,15 @@ def send_batch(
                     conn.execute(
                         """
                         UPDATE hr_leads
-                        SET status = 'Failed', error_message = ?, updated_at = CURRENT_TIMESTAMP
-                        WHERE id = ? AND user_id = ?
+                        SET status = 'Failed', error_message = %s, updated_at = CURRENT_TIMESTAMP
+                        WHERE id = %s AND user_id = %s
                         """,
                         (str(exc), lead_id, user_id),
                     )
                     conn.execute(
                         """
                         INSERT INTO send_logs (user_id, lead_id, recipient_email, subject, dry_run, status, detail)
-                        VALUES (?, ?, ?, ?, ?, 'Failed', ?)
+                        VALUES (%s, %s, %s, %s, %s, 'Failed', %s)
                         """,
                         (
                             user_id,

@@ -51,8 +51,10 @@ class Settings(BaseSettings):
     max_delay_seconds: int = 30
     llm_delay_seconds: int = 60
 
-    # Database
-    database_path: str = str(DATA_DIR / "mail_agent.db")
+    # Database (PostgreSQL)
+    database_url: str = "postgresql://localhost:5432/reachio"
+    # Legacy SQLite path (commented out)
+    # database_path: str = str(DATA_DIR / "mail_agent.db")
 
     # Multi-User Auth & Encryption
     jwt_secret_key: str = ""

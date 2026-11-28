@@ -31,7 +31,7 @@ class TemplateGenerateRequest(BaseModel):
 def _get_profile_or_none(user_id: int) -> CandidateProfile | None:
     with get_db() as conn:
         row = conn.execute(
-            "SELECT * FROM candidate_profiles WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+            "SELECT * FROM candidate_profiles WHERE user_id = %s ORDER BY id DESC LIMIT 1",
             (user_id,),
         ).fetchone()
     if not row:
@@ -76,7 +76,7 @@ def save_user_template(
     logger.info("[user=%s] Saving template — subject='%s…'", current_user["id"], subject[:50])
     with get_db() as conn:
         conn.execute(
-            "UPDATE users SET template_subject = ?, template_body = ? WHERE id = ?",
+            "UPDATE users SET template_subject = %s, template_body = %s WHERE id = %s",
             (subject, body, current_user["id"]),
         )
     logger.info("[user=%s] Template saved to DB", current_user["id"])
