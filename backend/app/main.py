@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 from contextlib import asynccontextmanager
 from typing import List
 
@@ -27,19 +28,23 @@ async def lifespan(app: FastAPI):
     logger.info("Server shutting down. Goodbye.")
 
 
-def _parse_cors_origins(raw: str) -> List[str]:
-    """Parse cors_origins string — JSON array or comma-separated."""
+def _get_cors_origins() -> List[str]:
+    """Read CORS_ORIGINS from env directly — bypasses pydantic-settings JSON parsing.
+    Accepts: JSON array, comma-separated string, or empty (falls back to localhost).
+    """
     _default = ["http://localhost:5173", "http://127.0.0.1:5173"]
-    raw = (raw or "").strip()
+    raw = os.environ.get("CORS_ORIGINS", "").strip()
     if not raw:
         return _default
+    # Try JSON array: ["https://app.vercel.app","http://localhost:5173"]
     try:
         parsed = json.loads(raw)
         if isinstance(parsed, list):
-            return parsed or _default
+            return [str(o).rstrip("/") for o in parsed if o] or _default
     except json.JSONDecodeError:
         pass
-    return [o.strip() for o in raw.split(",") if o.strip()] or _default
+    # Comma-separated: https://app.vercel.app,http://localhost:5173
+    return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()] or _default
 
 
 app = FastAPI(
@@ -51,7 +56,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_parse_cors_origins(settings.cors_origins),
+    allow_origins=_get_cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
