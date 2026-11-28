@@ -663,3 +663,18 @@
 2026-11-28 15:58:28  [32mINFO[0m template_agent     | AI template generated in 48.20s — subject='Inquiry: {roles} opportunities…'
 2026-11-28 15:58:28  [32mINFO[0m template           | [user=1] AI template done — subject='Inquiry: {roles} opportunities…'
 2026-11-28 15:58:28  [32mINFO[0m main               | POST   /api/template/generate                        → 200
+2026-11-28 16:11:57  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 16:29:41  [32mINFO[0m root               | ============================================================
+2026-11-28 16:29:41  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 16:29:41  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 16:29:41  [32mINFO[0m root               | ============================================================
+2026-11-28 16:29:41  [32mINFO[0m main               | Initialising database …
+2026-11-28 16:29:41  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 16:29:43  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-28 16:29:48  [32mINFO[0m root               | ============================================================
+2026-11-28 16:29:48  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-28 16:29:48  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-28 16:29:48  [32mINFO[0m root               | ============================================================
+2026-11-28 16:29:48  [32mINFO[0m main               | Initialising database …
+2026-11-28 16:29:48  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-28 16:29:50  [32mINFO[0m main               | Server shutting down. Goodbye.
