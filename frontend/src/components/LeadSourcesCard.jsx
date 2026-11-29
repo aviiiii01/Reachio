@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import FileDropzone from "./FileDropzone";
 
 export default function LeadSourcesCard({
   leadCount,
@@ -74,24 +75,27 @@ export default function LeadSourcesCard({
 
       <div className="source-block">
         <h3>Upload CSV File</h3>
-        <div className="upload-row">
-          <input
-            type="file"
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 10 }}>
+          <FileDropzone
             accept=".csv"
-            onChange={(e) => setCsvFile(e.target.files?.[0] || null)}
+            file={csvFile}
+            onFileSelect={setCsvFile}
+            loading={importing}
+            loadingText="Importing HR leads..."
+            title="Drag & drop your HR leads CSV here, or click to browse"
+            hint="Supports columns: HR Name, Company Name, Email, Phone, Company Type"
           />
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={handleCsv}
-            disabled={!csvFile || importing}
-          >
-            {importing ? "Importing..." : "Import CSV"}
-          </button>
+          <div style={{ display: "flex", justifyContent: "flex-end" }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleCsv}
+              disabled={!csvFile || importing}
+            >
+              {importing ? "Importing..." : "Import CSV"}
+            </button>
+          </div>
         </div>
-        <p className="hint">
-          Supports columns: HR Name, Company Name, Email, Phone, Company Type.
-        </p>
       </div>
     </div>
   );

@@ -37,6 +37,7 @@ class UserPublic(BaseModel):
     queue_limit: int = 40
     llm_delay_seconds: int = 60
     custom_note: str = ""
+    onboarding_completed: bool = False
 
 
 class OutreachPreferencesUpdate(BaseModel):

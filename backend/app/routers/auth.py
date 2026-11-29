@@ -43,6 +43,7 @@ def _to_public_user(row: dict) -> UserPublic:
         queue_limit=int(row["queue_limit"] if row.get("queue_limit") is not None else 40),
         llm_delay_seconds=int(row["llm_delay_seconds"] if row.get("llm_delay_seconds") is not None else 60),
         custom_note=row.get("custom_note") or "",
+        onboarding_completed=bool(row.get("onboarding_completed", False)),
     )
 
 
@@ -192,6 +193,21 @@ def update_outreach_preferences(
                 payload.custom_note.strip(),
                 current_user["id"],
             ),
+        )
+        row = conn.execute(
+            "SELECT * FROM users WHERE id = %s", (current_user["id"],)
+        ).fetchone()
+    return _to_public_user(dict(row))
+
+
+@router.post("/onboarding/complete", response_model=UserPublic)
+def complete_onboarding(current_user: dict = Depends(get_current_user)):
+    """Mark the authenticated user's first-time onboarding as completed."""
+    logger.info("[user=%s] Completing onboarding", current_user["id"])
+    with get_db() as conn:
+        conn.execute(
+            "UPDATE users SET onboarding_completed = TRUE WHERE id = %s",
+            (current_user["id"],),
         )
         row = conn.execute(
             "SELECT * FROM users WHERE id = %s", (current_user["id"],)

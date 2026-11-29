@@ -32,6 +32,7 @@ def init_db() -> None:
                 queue_limit INTEGER NOT NULL DEFAULT 40,
                 llm_delay_seconds INTEGER NOT NULL DEFAULT 60,
                 custom_note TEXT NOT NULL DEFAULT '',
+                onboarding_completed BOOLEAN NOT NULL DEFAULT FALSE,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
             """
@@ -45,6 +46,7 @@ def init_db() -> None:
             ("queue_limit", "INTEGER NOT NULL DEFAULT 40"),
             ("llm_delay_seconds", "INTEGER NOT NULL DEFAULT 60"),
             ("custom_note", "TEXT NOT NULL DEFAULT ''"),
+            ("onboarding_completed", "BOOLEAN NOT NULL DEFAULT FALSE"),
         ]:
             conn.execute(f"ALTER TABLE users ADD COLUMN IF NOT EXISTS {col} {definition};")
 

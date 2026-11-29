@@ -678,3 +678,580 @@
 2026-11-28 16:29:48  [32mINFO[0m main               | Initialising database …
 2026-11-28 16:29:48  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
 2026-11-28 16:29:50  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-29 04:49:12  [32mINFO[0m root               | ============================================================
+2026-11-29 04:49:12  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-29 04:49:12  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-29 04:49:12  [32mINFO[0m root               | ============================================================
+2026-11-29 04:49:12  [32mINFO[0m main               | Initialising database …
+2026-11-29 04:49:12  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-29 04:49:22  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 04:49:22  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 04:49:22  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 04:49:22  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:49:22  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 04:49:22  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:49:22  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:49:22  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 04:49:22  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 04:49:22  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:49:22  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:49:36  [32mINFO[0m auth               | [user=1] Completing onboarding
+2026-11-29 04:49:36  [32mINFO[0m main               | POST   /api/auth/onboarding/complete                 → 200
+2026-11-29 04:49:42  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 04:49:42  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 04:49:42  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 04:49:42  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:49:42  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 04:49:42  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:49:42  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:49:42  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 04:49:42  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:49:42  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 04:49:42  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:49:47  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 04:49:47  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 04:49:47  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:49:47  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:49:47  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 04:49:47  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:49:47  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:49:47  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 04:49:47  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 04:49:47  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:49:47  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:52:33  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 04:52:33  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 04:52:33  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 04:52:33  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:52:33  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:52:33  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:52:33  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:52:33  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 04:52:33  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:52:33  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 04:52:33  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:55:22  [32mINFO[0m auth               | Register attempt for email=avinashlodhi99@gmail.com
+2026-11-29 04:55:23  [32mINFO[0m auth               | [user=2] Account created successfully: avinashlodhi99@gmail.com
+2026-11-29 04:55:23  [32mINFO[0m main               | POST   /api/auth/register                            → 200
+2026-11-29 04:55:23  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 04:55:23  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 04:55:23  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 04:55:23  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 04:55:23  [36mDEBUG[0m resume             | [user=2] No profile found
+2026-11-29 04:55:23  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 04:55:23  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 04:55:23  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 04:56:18  [32mINFO[0m resume             | [user=2] Updating candidate profile
+2026-11-29 04:56:18  [32mINFO[0m resume             | [user=2] Creating initial candidate profile via PUT
+2026-11-29 04:56:18  [32mINFO[0m resume             | [user=2] Initial candidate profile created (id=1)
+2026-11-29 04:56:18  [32mINFO[0m main               | PUT    /api/resume                                   → 200
+2026-11-29 04:56:30  [32mINFO[0m resume             | [user=2] Resume upload started — file=UAE HR Contacts & Recruitment Emails _ Hiring Future.pdf
+2026-11-29 04:56:30  [36mDEBUG[0m resume             | [user=2] Resume saved to disk: /Users/aviiiii01/Documents/Mail_Agent/data/resumes/2/UAE HR Contacts & Recruitment Emails _ Hiring Future.pdf
+2026-11-29 04:56:30  [32mINFO[0m resume             | [user=2] Parsing resume with LLM/heuristics …
+2026-11-29 04:56:30  [32mINFO[0m resume_agent       | Parsing resume: UAE HR Contacts & Recruitment Emails _ Hiring Future.pdf
+2026-11-29 04:56:30  [36mDEBUG[0m resume_agent       | Extracting text from UAE HR Contacts & Recruitment Emails _ Hiring Future.pdf (format=.pdf)
+2026-11-29 04:56:30  [36mDEBUG[0m resume_agent       | PDF extracted — 28 pages, 16791 chars
+2026-11-29 04:56:30  [32mINFO[0m resume_agent       | Using LLM parser for resume (16791 chars)
+2026-11-29 04:56:30  [36mDEBUG[0m resume_agent       | Sending resume to LLM (16791 chars of raw text)
+2026-11-29 04:56:30  [36mDEBUG[0m llm_client         | LLM call — provider=deepinfra, model=google/gemini-2.5-pro, prompt_len=12795 chars
+2026-11-29 04:56:31  [36mDEBUG[0m openai._base_client | Building HTTP request: method=POST retries_taken=0
+2026-11-29 04:56:31  [36mDEBUG[0m openai._base_client | Sending HTTP Request: POST
+2026-11-29 04:56:31  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='api.deepinfra.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-11-29 04:56:33  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x1124a27b0>
+2026-11-29 04:56:33  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x112430050> server_hostname='api.deepinfra.com' timeout=5.0
+2026-11-29 04:56:33  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x11249a0d0>
+2026-11-29 04:56:33  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-29 04:56:33  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-29 04:56:33  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-29 04:56:33  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-29 04:56:33  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-29 04:56:46  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 23:26:46 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Vary', b'Accept-Encoding'), (b'server', b'uvicorn'), (b'x-robots-tag', b'noindex'), (b'x-request-id', b'RQ0c7XloFPCKvcjx6LILxlHg'), (b'Content-Encoding', b'gzip')])
+2026-11-29 04:56:46  [32mINFO[0m httpx2             | HTTP Request: POST https://api.deepinfra.com/v1/openai/chat/completions "HTTP/1.1 200 OK"
+2026-11-29 04:56:46  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-29 04:56:46  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-29 04:56:46  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-29 04:56:46  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-29 04:56:46  [36mDEBUG[0m openai._base_client | HTTP Response: POST 200
+2026-11-29 04:56:46  [36mDEBUG[0m openai._base_client | request_id: RQ0c7XloFPCKvcjx6LILxlHg
+2026-11-29 04:56:46  [36mDEBUG[0m llm_client         | JSON parsed successfully — top-level keys: ['full_name', 'email', 'phone', 'total_experience_years', 'target_roles', 'skills', 'highlights', 'notice_period', 'summary']
+2026-11-29 04:56:46  [32mINFO[0m llm_client         | DeepInfra (google/gemini-2.5-pro) response received in 15.63s — keys=['full_name', 'email', 'phone', 'total_experience_years', 'target_roles', 'skills', 'highlights', 'notice_period', 'summary']
+2026-11-29 04:56:46  [36mDEBUG[0m resume_agent       | LLM resume parse result — keys=['full_name', 'email', 'phone', 'total_experience_years', 'target_roles', 'skills', 'highlights', 'notice_period', 'summary']
+2026-11-29 04:56:46  [31mERROR[0m resume             | [user=2] Resume parsing failed: 2 validation errors for CandidateProfile
+email
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+phone
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+Traceback (most recent call last):
+  File "/Users/aviiiii01/Documents/Mail_Agent/backend/app/routers/resume.py", line 75, in upload_resume
+    profile, raw_text = parse_resume_to_profile(dest_path)
+                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/aviiiii01/Documents/Mail_Agent/backend/app/agents/resume_agent.py", line 54, in parse_resume_to_profile
+    profile = CandidateProfile(
+        full_name=data.get("full_name", "") or "Candidate",
+    ...<9 lines>...
+        resume_path=str(file_path),
+    )
+  File "/Users/aviiiii01/Documents/Mail_Agent/.venv/lib/python3.15/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 2 validation errors for CandidateProfile
+email
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+phone
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+2026-11-29 04:56:46  [32mINFO[0m main               | POST   /api/resume/upload                            → 400
+2026-11-29 04:56:46  [32mINFO[0m resume             | [user=2] Updating candidate profile
+2026-11-29 04:56:46  [32mINFO[0m resume             | [user=2] Candidate profile updated successfully
+2026-11-29 04:56:46  [32mINFO[0m main               | PUT    /api/resume                                   → 200
+2026-11-29 04:56:53  [32mINFO[0m resume             | [user=2] Resume upload started — file=Avinash Lodhi.pdf
+2026-11-29 04:56:53  [36mDEBUG[0m resume             | [user=2] Resume saved to disk: /Users/aviiiii01/Documents/Mail_Agent/data/resumes/2/Avinash Lodhi.pdf
+2026-11-29 04:56:53  [32mINFO[0m resume             | [user=2] Parsing resume with LLM/heuristics …
+2026-11-29 04:56:53  [32mINFO[0m resume_agent       | Parsing resume: Avinash Lodhi.pdf
+2026-11-29 04:56:53  [36mDEBUG[0m resume_agent       | Extracting text from Avinash Lodhi.pdf (format=.pdf)
+2026-11-29 04:56:53  [36mDEBUG[0m httpcore2.connection | close.started
+2026-11-29 04:56:53  [36mDEBUG[0m httpcore2.connection | close.complete
+2026-11-29 04:56:53  [36mDEBUG[0m resume_agent       | PDF extracted — 1 pages, 4994 chars
+2026-11-29 04:56:53  [32mINFO[0m resume_agent       | Using LLM parser for resume (4994 chars)
+2026-11-29 04:56:53  [36mDEBUG[0m resume_agent       | Sending resume to LLM (4994 chars of raw text)
+2026-11-29 04:56:53  [36mDEBUG[0m llm_client         | LLM call — provider=deepinfra, model=google/gemini-2.5-pro, prompt_len=5789 chars
+2026-11-29 04:56:53  [36mDEBUG[0m openai._base_client | Building HTTP request: method=POST retries_taken=0
+2026-11-29 04:56:53  [36mDEBUG[0m openai._base_client | Sending HTTP Request: POST
+2026-11-29 04:56:53  [36mDEBUG[0m httpcore2.connection | connect_tcp.started host='api.deepinfra.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-11-29 04:56:54  [36mDEBUG[0m httpcore2.connection | connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x11b2342d0>
+2026-11-29 04:56:54  [36mDEBUG[0m httpcore2.connection | start_tls.started ssl_context=<truststore._api.SSLContext object at 0x1095f0a70> server_hostname='api.deepinfra.com' timeout=5.0
+2026-11-29 04:56:54  [36mDEBUG[0m httpcore2.connection | start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x118029f30>
+2026-11-29 04:56:54  [36mDEBUG[0m httpcore2.http11   | send_request_headers.started request=<Request [b'POST']>
+2026-11-29 04:56:54  [36mDEBUG[0m httpcore2.http11   | send_request_headers.complete
+2026-11-29 04:56:54  [36mDEBUG[0m httpcore2.http11   | send_request_body.started request=<Request [b'POST']>
+2026-11-29 04:56:54  [36mDEBUG[0m httpcore2.http11   | send_request_body.complete
+2026-11-29 04:56:54  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.started request=<Request [b'POST']>
+2026-11-29 04:57:09  [36mDEBUG[0m httpcore2.http11   | receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sat, 28 Nov 2026 23:27:09 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Vary', b'Accept-Encoding'), (b'server', b'uvicorn'), (b'x-robots-tag', b'noindex'), (b'x-request-id', b'RIlaaocy465uhyeU1hxfbovX'), (b'Content-Encoding', b'gzip')])
+2026-11-29 04:57:09  [32mINFO[0m httpx2             | HTTP Request: POST https://api.deepinfra.com/v1/openai/chat/completions "HTTP/1.1 200 OK"
+2026-11-29 04:57:09  [36mDEBUG[0m httpcore2.http11   | receive_response_body.started request=<Request [b'POST']>
+2026-11-29 04:57:09  [36mDEBUG[0m httpcore2.http11   | receive_response_body.complete
+2026-11-29 04:57:09  [36mDEBUG[0m httpcore2.http11   | response_closed.started
+2026-11-29 04:57:09  [36mDEBUG[0m httpcore2.http11   | response_closed.complete
+2026-11-29 04:57:09  [36mDEBUG[0m openai._base_client | HTTP Response: POST 200
+2026-11-29 04:57:09  [36mDEBUG[0m openai._base_client | request_id: RIlaaocy465uhyeU1hxfbovX
+2026-11-29 04:57:09  [36mDEBUG[0m llm_client         | JSON parsed successfully — top-level keys: ['full_name', 'email', 'phone', 'total_experience_years', 'target_roles', 'skills', 'highlights', 'notice_period', 'summary']
+2026-11-29 04:57:09  [32mINFO[0m llm_client         | DeepInfra (google/gemini-2.5-pro) response received in 16.04s — keys=['full_name', 'email', 'phone', 'total_experience_years', 'target_roles', 'skills', 'highlights', 'notice_period', 'summary']
+2026-11-29 04:57:09  [36mDEBUG[0m resume_agent       | LLM resume parse result — keys=['full_name', 'email', 'phone', 'total_experience_years', 'target_roles', 'skills', 'highlights', 'notice_period', 'summary']
+2026-11-29 04:57:09  [32mINFO[0m resume_agent       | Resume parsed in 16.12s using LLM — name=AVINASH LODHI, exp=1.0 yrs, roles=['AIML Engineer', 'AI/GenAI Engineer', 'SDE'], skills=15
+2026-11-29 04:57:09  [32mINFO[0m resume             | [user=2] Resume parsed — name=AVINASH LODHI, exp=1.0 yrs, skills=15
+2026-11-29 04:57:09  [32mINFO[0m resume             | [user=2] Resume profile saved to DB (profile_id=2)
+2026-11-29 04:57:09  [32mINFO[0m main               | POST   /api/resume/upload                            → 200
+2026-11-29 04:57:09  [32mINFO[0m resume             | [user=2] Updating candidate profile
+2026-11-29 04:57:09  [32mINFO[0m resume             | [user=2] Candidate profile updated successfully
+2026-11-29 04:57:09  [32mINFO[0m main               | PUT    /api/resume                                   → 200
+2026-11-29 04:57:17  [32mINFO[0m resume             | [user=2] Updating candidate profile
+2026-11-29 04:57:17  [32mINFO[0m resume             | [user=2] Candidate profile updated successfully
+2026-11-29 04:57:17  [32mINFO[0m main               | PUT    /api/resume                                   → 200
+2026-11-29 04:57:17  [32mINFO[0m auth               | [user=2] Completing onboarding
+2026-11-29 04:57:17  [32mINFO[0m main               | POST   /api/auth/onboarding/complete                 → 200
+2026-11-29 05:05:37  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:05:37  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:05:37  [36mDEBUG[0m httpcore2.connection | close.started
+2026-11-29 05:05:37  [36mDEBUG[0m httpcore2.connection | close.complete
+2026-11-29 05:05:37  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:05:37  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:05:37  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 05:05:37  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:05:37  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:05:37  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:05:37  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:05:37  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 05:05:37  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:05:39  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:05:39  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:05:39  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 05:05:39  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:05:39  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 05:05:39  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:05:39  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 05:05:39  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:05:39  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:05:39  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:05:39  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:05:39  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:05:39  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:05:39  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:05:39  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:05:39  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 05:05:39  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:05:39  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:05:39  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:05:39  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:05:39  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:05:41  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 05:05:41  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:05:41  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 05:05:41  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:05:41  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:05:41  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:05:41  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 05:05:41  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:05:41  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:05:41  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 05:05:41  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:07:40  [32mINFO[0m auth               | Login attempt for email=avinashlodhi99@gmail.com
+2026-11-29 05:07:40  [32mINFO[0m auth               | [user=2] Logged in successfully
+2026-11-29 05:07:40  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-29 05:07:40  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:07:40  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:07:40  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:07:40  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:07:40  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:07:40  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:07:40  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:07:40  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:10:01  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 05:10:01  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:10:01  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 05:10:01  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 05:10:01  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:10:01  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:10:01  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 05:10:01  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:10:01  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 05:10:01  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:16:24  [36mDEBUG[0m auth               | [user=1] /me called
+2026-11-29 05:16:24  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:16:24  [36mDEBUG[0m resume             | [user=1] Fetching resume profile
+2026-11-29 05:16:24  [36mDEBUG[0m template           | [user=1] Template fetched — source=default
+2026-11-29 05:16:24  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:16:24  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:16:24  [36mDEBUG[0m resume             | [user=1] No profile found
+2026-11-29 05:16:24  [36mDEBUG[0m leads              | [user=1] Listed 0 leads
+2026-11-29 05:16:24  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:16:24  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:23:20  [32mINFO[0m auth               | Login attempt for email=avinashlodhi99@gmail.com
+2026-11-29 05:23:20  [32mINFO[0m auth               | [user=2] Logged in successfully
+2026-11-29 05:23:20  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-29 05:23:20  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:23:20  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:23:20  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:23:20  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:23:20  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:23:20  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:23:20  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:23:20  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:30:54  [32mINFO[0m auth               | Login attempt for email=avinashlodhi99@gmail.com
+2026-11-29 05:30:55  [32mINFO[0m auth               | [user=2] Logged in successfully
+2026-11-29 05:30:55  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-29 05:30:55  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:30:55  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:30:55  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:30:55  [32mINFO[0m main               | GET    /api/campaigns/queue/status                   → 200
+2026-11-29 05:30:55  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:30:55  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:30:55  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:30:55  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:34:09  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-29 05:34:10  [32mINFO[0m root               | ============================================================
+2026-11-29 05:34:10  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-29 05:34:10  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-29 05:34:10  [32mINFO[0m root               | ============================================================
+2026-11-29 05:34:10  [32mINFO[0m main               | Initialising database …
+2026-11-29 05:34:10  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-29 05:34:10  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-29 05:39:38  [32mINFO[0m root               | ============================================================
+2026-11-29 05:39:38  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-29 05:39:38  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-29 05:39:38  [32mINFO[0m root               | ============================================================
+2026-11-29 05:39:38  [32mINFO[0m main               | Initialising database …
+2026-11-29 05:39:38  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-29 05:39:39  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-29 05:39:40  [32mINFO[0m root               | ============================================================
+2026-11-29 05:39:40  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-29 05:39:40  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-29 05:39:40  [32mINFO[0m root               | ============================================================
+2026-11-29 05:39:40  [32mINFO[0m main               | Initialising database …
+2026-11-29 05:39:40  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-29 05:40:14  [32mINFO[0m auth               | Register attempt for email=avinashlodhi58@gmail.com
+2026-11-29 05:40:15  [32mINFO[0m auth               | [user=3] Account created successfully: avinashlodhi58@gmail.com
+2026-11-29 05:40:15  [32mINFO[0m main               | POST   /api/auth/register                            → 200
+2026-11-29 05:40:15  [32mINFO[0m main               | GET    /api/dashboard/onboarding                     → 200
+2026-11-29 05:40:15  [32mINFO[0m main               | GET    /api/dashboard/onboarding                     → 200
+2026-11-29 05:40:32  [32mINFO[0m resume             | [user=3] Updating candidate profile
+2026-11-29 05:40:32  [32mINFO[0m resume             | [user=3] Creating initial candidate profile via PUT
+2026-11-29 05:40:32  [32mINFO[0m resume             | [user=3] Initial candidate profile created (id=3)
+2026-11-29 05:40:32  [32mINFO[0m main               | PUT    /api/resume                                   → 200
+2026-11-29 05:42:49  [36mDEBUG[0m auth               | [user=3] /me called
+2026-11-29 05:42:49  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:42:49  [36mDEBUG[0m auth               | [user=3] /me called
+2026-11-29 05:42:49  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:42:49  [32mINFO[0m main               | GET    /api/dashboard/onboarding                     → 200
+2026-11-29 05:42:49  [32mINFO[0m main               | GET    /api/dashboard/onboarding                     → 200
+2026-11-29 05:42:49  [32mINFO[0m main               | GET    /api/dashboard/onboarding                     → 200
+2026-11-29 05:42:52  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 05:43:01  [32mINFO[0m auth               | Login attempt for email=avinashlodhi99@gmail.com
+2026-11-29 05:43:01  [32mINFO[0m auth               | [user=2] Logged in successfully
+2026-11-29 05:43:01  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-29 05:43:01  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:43:01  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:43:01  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:43:01  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:43:03  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:43:03  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:43:03  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:43:04  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:43:04  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:43:05  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:43:05  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:43:06  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:43:06  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:43:48  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:43:48  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:43:48  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:43:49  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:43:49  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:43:52  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:43:52  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:43:52  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:43:53  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:43:53  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:43:55  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:43:55  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:43:55  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:43:56  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:43:56  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:43:56  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:43:56  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:43:56  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:43:57  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:43:57  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:43:59  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:43:59  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:44:01  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:44:01  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:44:01  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:44:37  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:44:37  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:44:38  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:44:38  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:44:38  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:44:38  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:44:40  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:44:40  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:47:03  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:47:03  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:47:04  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:47:04  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:47:05  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:47:05  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:47:06  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 05:47:06  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 05:47:06  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 05:47:07  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:47:07  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:48:09  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 05:48:11  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 05:48:18  [32mINFO[0m auth               | Login attempt for email=avinashlodhi99@gmail.com
+2026-11-29 05:48:18  [32mINFO[0m auth               | [user=2] Logged in successfully
+2026-11-29 05:48:18  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-29 05:48:18  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:48:18  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:48:18  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:48:18  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:05  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:49:05  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:49:05  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:05  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:49:05  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:49:05  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:05  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:05  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:05  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:05  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:08  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:49:08  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:49:08  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:08  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:49:08  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:49:08  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:08  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:08  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:08  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:08  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:09  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:49:09  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:49:09  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:49:09  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:09  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:49:09  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:09  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:09  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:09  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:09  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:10  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:49:10  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:49:10  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:49:10  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:10  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:49:10  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:10  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:10  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:10  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 05:49:10  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 05:49:43  [32mINFO[0m campaigns          | [user=2] Checking IMAP replies …
+2026-11-29 05:49:43  [31mERROR[0m campaigns          | [user=2] IMAP reply check failed: Configure your Email and App Password in Mail Account Settings to check IMAP replies.
+Traceback (most recent call last):
+  File "/Users/aviiiii01/Documents/Mail_Agent/backend/app/routers/campaigns.py", line 274, in check_replies
+    replied = check_hr_replies(current_user["id"], smtp_config)
+  File "/Users/aviiiii01/Documents/Mail_Agent/backend/app/services/reply_service.py", line 16, in check_hr_replies
+    raise RuntimeError(
+        "Configure your Email and App Password in Mail Account Settings to check IMAP replies."
+    )
+RuntimeError: Configure your Email and App Password in Mail Account Settings to check IMAP replies.
+2026-11-29 05:49:43  [32mINFO[0m main               | POST   /api/campaigns/check-replies                  → 400
+2026-11-29 05:49:44  [32mINFO[0m leads              | [user=2] CSV export requested
+2026-11-29 05:49:44  [32mINFO[0m csv_service        | [user=2] Exporting leads to CSV
+2026-11-29 05:49:44  [32mINFO[0m csv_service        | [user=2] CSV exported — 0 rows → /Users/aviiiii01/Documents/Mail_Agent/data/exports/hr_leads_status_user_2.csv
+2026-11-29 05:49:44  [32mINFO[0m leads              | [user=2] CSV exported to /Users/aviiiii01/Documents/Mail_Agent/data/exports/hr_leads_status_user_2.csv
+2026-11-29 05:49:44  [32mINFO[0m main               | GET    /api/leads/export-csv                         → 200
+2026-11-29 05:50:01  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:01  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:02  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:02  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:07  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:07  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:08  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:08  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:09  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:09  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:11  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:11  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:11  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:50:11  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:50:12  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:12  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:12  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:12  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:13  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:50:13  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:50:14  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:14  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:14  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:14  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:15  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:50:15  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:50:15  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:15  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:15  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:15  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:16  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:50:16  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:50:16  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:16  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:17  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:17  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:17  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:50:17  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:50:18  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:18  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:18  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:18  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:19  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:50:19  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:50:19  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:19  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:20  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:50:20  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:50:20  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:20  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:50:21  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 05:50:21  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 05:50:22  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 05:50:22  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 05:50:22  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 05:50:22  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 05:51:43  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 05:53:18  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 05:53:44  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 06:04:35  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 06:04:38  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 06:04:52  [32mINFO[0m auth               | Register attempt for email=avinash1919@gmail.com
+2026-11-29 06:04:52  [32mINFO[0m auth               | [user=4] Account created successfully: avinash1919@gmail.com
+2026-11-29 06:04:52  [32mINFO[0m main               | POST   /api/auth/register                            → 200
+2026-11-29 06:04:52  [32mINFO[0m main               | GET    /api/dashboard/onboarding                     → 200
+2026-11-29 06:04:52  [32mINFO[0m main               | GET    /api/dashboard/onboarding                     → 200
+2026-11-29 06:05:08  [32mINFO[0m resume             | [user=4] Updating candidate profile
+2026-11-29 06:05:08  [32mINFO[0m resume             | [user=4] Creating initial candidate profile via PUT
+2026-11-29 06:05:08  [32mINFO[0m resume             | [user=4] Initial candidate profile created (id=4)
+2026-11-29 06:05:08  [32mINFO[0m main               | PUT    /api/resume                                   → 200

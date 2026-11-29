@@ -1,8 +1,34 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { apiRequest, downloadCsvExport, getToken, setToken } from "./api/client";
+import { downloadCsvExport, getToken, setToken } from "./api/client";
+import {
+  completeOnboarding,
+  fetchAuthMeta,
+  fetchMe,
+  loginUser,
+  registerUser,
+  revealMailPassword,
+  saveMailSettings,
+  saveOutreachPreferences,
+} from "./api/auth";
+import { fetchDashboard, fetchOnboardingState } from "./api/dashboard";
+import { fetchResumeProfile, updateResumeProfile, uploadResumeFile } from "./api/resume";
+import { deleteLead, fetchLeads, syncLeadSheet, uploadLeadsCsv } from "./api/leads";
+import { fetchTemplate, generateAiTemplate, saveTemplate } from "./api/template";
+import {
+  checkImapReplies,
+  draftCampaign,
+  fetchQueueStatus,
+  sendCampaignEmails,
+  startCampaignQueue,
+  stopCampaignQueue,
+  updateLeadDraft,
+} from "./api/campaigns";
+import { applyThemeProgress, getSavedThemeProgress, saveThemeProgress } from "./utils/theme";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
+import HomePage from "./components/HomePage";
 import AuthCard from "./components/AuthCard";
+import OnboardingWizard from "./components/OnboardingWizard";
 import MailSettingsCard from "./components/MailSettingsCard";
 import ResumeCard from "./components/ResumeCard";
 import LeadSourcesCard from "./components/LeadSourcesCard";
@@ -10,14 +36,32 @@ import TemplateCard from "./components/TemplateCard";
 import OutreachQueueCard from "./components/OutreachQueueCard";
 import DraftModal from "./components/DraftModal";
 
+const TAB_ROUTES = {
+  outreach: "/dashboard",
+  resume: "/dashboard/resume",
+  sources: "/dashboard/sources",
+  template: "/dashboard/template",
+  settings: "/dashboard/settings",
+};
+
+function tabFromPath(pathname) {
+  if (pathname === "/dashboard/resume") return "resume";
+  if (pathname === "/dashboard/sources") return "sources";
+  if (pathname === "/dashboard/template") return "template";
+  if (pathname === "/dashboard/settings") return "settings";
+  return "outreach";
+}
+
 export default function App() {
+  const [route, setRoute] = useState(() => window.location.pathname || "/");
   const [user, setUser] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [activeTab, setActiveTab] = useState("outreach");
   const [toast, setToast] = useState({ msg: "", isError: false });
+  const [themeT, setThemeT] = useState(() => getSavedThemeProgress());
 
   const [profile, setProfile] = useState(null);
   const [leads, setLeads] = useState([]);
+  const [stats, setStats] = useState(null);
 
   const [sheetUrl, setSheetUrl] = useState("");
   const [worksheetName, setWorksheetName] = useState("");
@@ -35,6 +79,33 @@ export default function App() {
   const [queueStatus, setQueueStatus] = useState(null);
   const [editingLead, setEditingLead] = useState(null);
 
+  const activeTab = tabFromPath(route);
+
+  const navigate = useCallback((path, replace = false) => {
+    if (window.location.pathname !== path) {
+      if (replace) {
+        window.history.replaceState({}, "", path);
+      } else {
+        window.history.pushState({}, "", path);
+      }
+    }
+    setRoute(path);
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState({}, "", window.location.pathname || "/");
+    }
+    const onPop = () => setRoute(window.location.pathname || "/");
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    applyThemeProgress(themeT);
+    saveThemeProgress(themeT);
+  }, [themeT]);
+
   const notify = useCallback((msg, isError = false) => {
     setToast({ msg, isError });
     setTimeout(() => setToast((t) => (t.msg === msg ? { msg: "", isError: false } : t)), 5000);
@@ -45,27 +116,10 @@ export default function App() {
     setUser(null);
     setProfile(null);
     setLeads([]);
+    setStats(null);
     setQueueStatus(null);
-  }, []);
-
-  const api = useCallback(
-    (path, options = {}) => apiRequest(path, options, handleLogout),
-    [handleLogout]
-  );
-
-  const loadWorkspaceData = useCallback(async () => {
-    const [prof, tpl, leadRows, qSt] = await Promise.all([
-      api("/api/resume"),
-      api("/api/template"),
-      api("/api/leads"),
-      api("/api/campaigns/queue/status"),
-    ]);
-    setProfile(prof);
-    setTplSubject((prev) => prev || tpl.subject || "");
-    setTplBody((prev) => prev || tpl.body || "");
-    setLeads(leadRows);
-    setQueueStatus(qSt);
-  }, [api]);
+    navigate("/", true);
+  }, [navigate]);
 
   const applyUserPreferences = useCallback((u) => {
     if (!u) return;
@@ -77,51 +131,113 @@ export default function App() {
     if (u.custom_note !== undefined && u.custom_note !== null) setCustomNote(u.custom_note);
   }, []);
 
+  const loadDashboardFromApi = useCallback(async () => {
+    const data = await fetchDashboard(handleLogout);
+    setUser(data.user);
+    applyUserPreferences(data.user);
+    setProfile(data.profile);
+    setLeads(data.leads || []);
+    setStats(data.stats || null);
+    setTplSubject((prev) => prev || data.template?.subject || "");
+    setTplBody((prev) => prev || data.template?.body || "");
+    setQueueStatus(data.queue_status || null);
+    return data;
+  }, [applyUserPreferences, handleLogout]);
+
+  // Initial session hydration on app boot
   useEffect(() => {
     (async () => {
       if (!getToken()) {
+        if (route === "/login" || route === "/register") {
+          fetchAuthMeta().catch(() => {});
+        }
         setAuthChecked(true);
         return;
       }
       try {
-        const me = await api("/api/auth/me");
+        const me = await fetchMe(handleLogout);
         setUser(me);
         applyUserPreferences(me);
-        await loadWorkspaceData();
+        if (!me.onboarding_completed) {
+          const ob = await fetchOnboardingState(handleLogout);
+          setProfile(ob.profile);
+          if (route !== "/onboarding") navigate("/onboarding", true);
+        } else {
+          await loadDashboardFromApi();
+          if (route === "/" || route === "/login" || route === "/register" || route === "/onboarding") {
+            navigate("/dashboard", true);
+          }
+        }
       } catch (_) {
         handleLogout();
       } finally {
         setAuthChecked(true);
       }
     })();
-  }, [api, applyUserPreferences, handleLogout, loadWorkspaceData]);
+  }, []);
 
+  // Fetch route-specific backend API whenever route changes
+  useEffect(() => {
+    if (!authChecked) return;
+    if (!user) {
+      if (route === "/login" || route === "/register") {
+        fetchAuthMeta().catch(() => {});
+      }
+      return;
+    }
+
+    if (route === "/onboarding") {
+      fetchOnboardingState(handleLogout)
+        .then((ob) => setProfile(ob.profile))
+        .catch(() => {});
+    } else if (route === "/dashboard") {
+      loadDashboardFromApi().catch(() => {});
+    } else if (route === "/dashboard/resume") {
+      fetchResumeProfile(handleLogout).then(setProfile).catch(() => {});
+    } else if (route === "/dashboard/sources") {
+      fetchLeads(handleLogout).then(setLeads).catch(() => {});
+    } else if (route === "/dashboard/template") {
+      fetchTemplate(handleLogout)
+        .then((tpl) => {
+          setTplSubject((prev) => prev || tpl.subject || "");
+          setTplBody((prev) => prev || tpl.body || "");
+        })
+        .catch(() => {});
+    } else if (route === "/dashboard/settings") {
+      fetchMe(handleLogout).then(setUser).catch(() => {});
+    }
+  }, [route, user?.id, authChecked]);
+
+  // Poll queue status while running
   useEffect(() => {
     if (!user || !queueStatus?.running) return;
     const timer = setInterval(async () => {
       try {
         const [st, leadRows] = await Promise.all([
-          api("/api/campaigns/queue/status"),
-          api("/api/leads"),
+          fetchQueueStatus(handleLogout),
+          fetchLeads(handleLogout),
         ]);
         setQueueStatus(st);
         setLeads(leadRows);
       } catch (_) {}
     }, 2000);
     return () => clearInterval(timer);
-  }, [user, queueStatus?.running, api]);
+  }, [user, queueStatus?.running, handleLogout]);
 
   const handleLogin = async (creds) => {
     try {
-      const res = await api("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(creds),
-      });
+      const res = await loginUser(creds, handleLogout);
       setToken(res.access_token);
       setUser(res.user);
       applyUserPreferences(res.user);
-      await loadWorkspaceData();
+      if (!res.user.onboarding_completed) {
+        const ob = await fetchOnboardingState(handleLogout);
+        setProfile(ob.profile);
+        navigate("/onboarding", true);
+      } else {
+        await loadDashboardFromApi();
+        navigate("/dashboard", true);
+      }
       notify("Signed in.");
     } catch (err) {
       notify(err.message, true);
@@ -130,15 +246,12 @@ export default function App() {
 
   const handleRegister = async (payload) => {
     try {
-      const res = await api("/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const res = await registerUser(payload, handleLogout);
       setToken(res.access_token);
       setUser(res.user);
       applyUserPreferences(res.user);
-      await loadWorkspaceData();
+      await fetchOnboardingState(handleLogout).then((ob) => setProfile(ob.profile)).catch(() => {});
+      navigate("/onboarding", true);
       notify("Account created.");
     } catch (err) {
       notify(err.message, true);
@@ -147,11 +260,7 @@ export default function App() {
 
   const handleSaveMailSettings = async (payload) => {
     try {
-      const updated = await api("/api/auth/mail-settings", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const updated = await saveMailSettings(payload, handleLogout);
       setUser(updated);
       notify("Mail settings saved.");
     } catch (err) {
@@ -159,8 +268,9 @@ export default function App() {
     }
   };
 
-  const handleRevealMailPassword = async () => {    try {
-      const res = await api("/api/auth/mail-settings/reveal");
+  const handleRevealMailPassword = async () => {
+    try {
+      const res = await revealMailPassword(handleLogout);
       return res.smtp_password || "";
     } catch (err) {
       notify(err.message, true);
@@ -170,11 +280,7 @@ export default function App() {
 
   const handleSaveTemplate = async (subject, body) => {
     try {
-      await api("/api/template", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subject, body }),
-      });
+      await saveTemplate(subject, body, handleLogout);
       setTplSaved(true);
       notify("Template saved.");
       setTimeout(() => setTplSaved(false), 3000);
@@ -186,11 +292,7 @@ export default function App() {
   const handleGenerateTemplate = async (userInstruction = "") => {
     setTplGenerating(true);
     try {
-      const res = await api("/api/template/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_instruction: userInstruction }),
-      });
+      const res = await generateAiTemplate(userInstruction, handleLogout);
       setTplSubject(res.subject || "");
       setTplBody(res.body || "");
       setTplSaved(false);
@@ -203,11 +305,9 @@ export default function App() {
   };
 
   const handleUploadResume = async (file) => {
-    const fd = new FormData();
-    fd.append("file", file);
     try {
       notify("Parsing resume...");
-      const prof = await api("/api/resume/upload", { method: "POST", body: fd });
+      const prof = await uploadResumeFile(file, handleLogout);
       setProfile(prof);
       notify("Resume uploaded and parsed.");
     } catch (err) {
@@ -217,11 +317,7 @@ export default function App() {
 
   const handleSaveProfile = async (payload) => {
     try {
-      const updated = await api("/api/resume", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const updated = await updateResumeProfile(payload, handleLogout);
       setProfile(updated);
       notify("Profile saved.");
     } catch (err) {
@@ -231,15 +327,8 @@ export default function App() {
 
   const handleSyncSheet = async () => {
     try {
-      const res = await api("/api/leads/sync-sheet", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sheet_url_or_id: sheetUrl.trim(),
-          worksheet_name: worksheetName.trim() || null,
-        }),
-      });
-      setLeads(await api("/api/leads"));
+      const res = await syncLeadSheet(sheetUrl, worksheetName, handleLogout);
+      setLeads(await fetchLeads(handleLogout));
       notify(`Sheet synced: ${res.inserted} added, ${res.skipped_duplicates} duplicates skipped.`);
     } catch (err) {
       notify(err.message, true);
@@ -247,12 +336,24 @@ export default function App() {
   };
 
   const handleUploadCsv = async (file) => {
-    const fd = new FormData();
-    fd.append("file", file);
     try {
-      const res = await api("/api/leads/upload-csv", { method: "POST", body: fd });
-      setLeads(await api("/api/leads"));
+      const res = await uploadLeadsCsv(file, handleLogout);
+      setLeads(await fetchLeads(handleLogout));
       notify(`CSV imported: ${res.inserted} added, ${res.skipped_duplicates} duplicates skipped.`);
+      return res;
+    } catch (err) {
+      notify(err.message, true);
+      return null;
+    }
+  };
+
+  const handleCompleteOnboarding = async () => {
+    try {
+      const updated = await completeOnboarding(handleLogout);
+      setUser(updated);
+      await loadDashboardFromApi();
+      navigate("/dashboard", true);
+      notify("Welcome to Reachio! Your workspace is ready.");
     } catch (err) {
       notify(err.message, true);
     }
@@ -269,12 +370,8 @@ export default function App() {
   const handleDraftSelected = async (leadIds) => {
     if (!leadIds.length) return notify("Select at least one HR lead to draft.", true);
     try {
-      const res = await api("/api/campaigns/draft", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(draftPayload(leadIds)),
-      });
-      setLeads(await api("/api/leads"));
+      const res = await draftCampaign(draftPayload(leadIds), handleLogout);
+      setLeads(await fetchLeads(handleLogout));
       notify(res.message);
     } catch (err) {
       notify(err.message, true);
@@ -283,12 +380,8 @@ export default function App() {
 
   const handleDraftAll = async () => {
     try {
-      const res = await api("/api/campaigns/draft", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(draftPayload(null)),
-      });
-      setLeads(await api("/api/leads"));
+      const res = await draftCampaign(draftPayload(null), handleLogout);
+      setLeads(await fetchLeads(handleLogout));
       notify(res.message);
     } catch (err) {
       notify(err.message, true);
@@ -297,12 +390,8 @@ export default function App() {
 
   const handleDraftSingle = async (leadId) => {
     try {
-      await api("/api/campaigns/draft", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(draftPayload([leadId])),
-      });
-      setLeads(await api("/api/leads"));
+      await draftCampaign(draftPayload([leadId]), handleLogout);
+      setLeads(await fetchLeads(handleLogout));
       notify("Draft generated.");
     } catch (err) {
       notify(err.message, true);
@@ -311,13 +400,9 @@ export default function App() {
 
   const handleSaveDraft = async (leadId, draft_subject, draft_body) => {
     try {
-      await api(`/api/campaigns/draft/${leadId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ draft_subject, draft_body }),
-      });
+      await updateLeadDraft(leadId, draft_subject, draft_body, handleLogout);
       setEditingLead(null);
-      setLeads(await api("/api/leads"));
+      setLeads(await fetchLeads(handleLogout));
       notify("Draft saved.");
     } catch (err) {
       notify(err.message, true);
@@ -326,8 +411,8 @@ export default function App() {
 
   const handleDeleteLead = async (leadId) => {
     try {
-      await api(`/api/leads/${leadId}`, { method: "DELETE" });
-      setLeads(await api("/api/leads"));
+      await deleteLead(leadId, handleLogout);
+      setLeads(await fetchLeads(handleLogout));
     } catch (err) {
       notify(err.message, true);
     }
@@ -336,16 +421,15 @@ export default function App() {
   const handleSavePreferences = async () => {
     setSavingPrefs(true);
     try {
-      const updated = await api("/api/auth/preferences", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const updated = await saveOutreachPreferences(
+        {
           outreach_mode: mode,
           queue_limit: limit,
           llm_delay_seconds: llmDelay,
           custom_note: customNote,
-        }),
-      });
+        },
+        handleLogout
+      );
       setUser(updated);
       notify("Outreach settings saved.");
     } catch (err) {
@@ -359,17 +443,16 @@ export default function App() {
     if (!leadIds.length) return notify("Select at least one drafted lead to send.", true);
     try {
       notify("Sending emails via Live SMTP with resume attached...");
-      const res = await api("/api/campaigns/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const res = await sendCampaignEmails(
+        {
           lead_ids: leadIds,
           dry_run: false,
           sheet_url_or_id: sheetUrl.trim() || null,
           worksheet_name: worksheetName.trim() || null,
-        }),
-      });
-      setLeads(await api("/api/leads"));
+        },
+        handleLogout
+      );
+      setLeads(await fetchLeads(handleLogout));
       notify(`Sent: ${res.sent}, Failed: ${res.failed}, Skipped: ${res.skipped}`);
     } catch (err) {
       notify(err.message, true);
@@ -378,10 +461,8 @@ export default function App() {
 
   const handleStartQueue = async (selectedIds) => {
     try {
-      const st = await api("/api/campaigns/queue/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const st = await startCampaignQueue(
+        {
           lead_ids: selectedIds.length ? selectedIds : null,
           mode,
           dry_run: false,
@@ -392,8 +473,9 @@ export default function App() {
           template_body: tplBody,
           sheet_url_or_id: sheetUrl.trim() || null,
           worksheet_name: worksheetName.trim() || null,
-        }),
-      });
+        },
+        handleLogout
+      );
       setQueueStatus(st);
       notify("Background queue started (Live SMTP).");
     } catch (err) {
@@ -402,15 +484,15 @@ export default function App() {
   };
 
   const handleStopQueue = async () => {
-    const st = await api("/api/campaigns/queue/stop", { method: "POST" });
+    const st = await stopCampaignQueue(handleLogout);
     setQueueStatus(st);
     notify("Stopping queue...");
   };
 
   const handleCheckReplies = async () => {
     try {
-      const res = await api("/api/campaigns/check-replies", { method: "POST" });
-      setLeads(await api("/api/leads"));
+      const res = await checkImapReplies(handleLogout);
+      setLeads(await fetchLeads(handleLogout));
       notify(`Reply check complete: ${res.replied_count} new reply/replies found.`);
     } catch (err) {
       notify(err.message, true);
@@ -429,22 +511,74 @@ export default function App() {
     return null;
   }
 
+  const totalLeadsCount = stats?.total_leads ?? leads.length;
+  const draftedCount = leads.filter((l) => l.status === "Drafted").length;
+  const sentCount = leads.filter((l) => l.status === "Sent" || l.status === "Replied").length;
+  const repliedCount = leads.filter((l) => l.status === "Replied").length;
+  const replyRate = sentCount > 0 ? Math.round((repliedCount / sentCount) * 100) : 0;
+
   return (
     <>
       {toast.msg && (
         <div className={`toast ${toast.isError ? "error" : ""}`}>{toast.msg}</div>
       )}
 
-      {!user ? (
-        <AuthCard onLogin={handleLogin} onRegister={handleRegister} />
+      {route === "/" ? (
+        <HomePage
+          user={user}
+          themeT={themeT}
+          onThemeChange={setThemeT}
+          onGetStarted={() => navigate("/register")}
+          onSignIn={() => navigate("/login")}
+          onGoDashboard={() => navigate(user?.onboarding_completed ? "/dashboard" : "/onboarding")}
+        />
+      ) : !user ? (
+        route === "/login" || route === "/register" ? (
+          <AuthCard
+            key={route}
+            initialTab={route === "/register" ? "register" : "login"}
+            onSwitchTab={(nextTab) => navigate(nextTab === "register" ? "/register" : "/login")}
+            themeT={themeT}
+            onThemeChange={setThemeT}
+            onLogin={handleLogin}
+            onRegister={handleRegister}
+            onBackHome={() => navigate("/")}
+          />
+        ) : (
+          <HomePage
+            themeT={themeT}
+            onThemeChange={setThemeT}
+            onGetStarted={() => navigate("/register")}
+            onSignIn={() => navigate("/login")}
+          />
+        )
+      ) : !user.onboarding_completed ? (
+        <OnboardingWizard
+          user={user}
+          profile={profile}
+          leadCount={leads.length}
+          themeT={themeT}
+          onThemeChange={setThemeT}
+          onSaveProfile={handleSaveProfile}
+          onUploadResume={handleUploadResume}
+          onUploadCsv={handleUploadCsv}
+          onSaveMailSettings={handleSaveMailSettings}
+          onComplete={handleCompleteOnboarding}
+          onGoHome={() => navigate("/")}
+          onLogout={() => {
+            handleLogout();
+            notify("Signed out.");
+          }}
+        />
       ) : (
         <div className="workspace-shell">
           <Sidebar
             activeTab={activeTab}
-            onSelectTab={setActiveTab}
+            onSelectTab={(tab) => navigate(TAB_ROUTES[tab] || "/dashboard")}
             user={user}
             leadCount={leads.length}
             hasResume={Boolean(profile?.resume_filename)}
+            onGoHome={() => navigate("/")}
             onLogout={() => {
               handleLogout();
               notify("Signed out.");
@@ -456,37 +590,88 @@ export default function App() {
               activeTab={activeTab}
               onCheckReplies={handleCheckReplies}
               onExportCsv={handleExportCsv}
+              themeT={themeT}
+              onThemeChange={setThemeT}
             />
 
-            <main className="page-content">
+            <main className="page-content" key={activeTab}>
               {activeTab === "outreach" && (
                 <>
+                  <div className="dash-welcome">
+                    <div>
+                      <h2>
+                        Welcome back,{" "}
+                        <span className="serif-italic">
+                          {(user?.full_name || user?.email || "").split(" ")[0]}
+                        </span>
+                      </h2>
+                      <p>
+                        {leads.length
+                          ? `You have ${leads.filter((l) => l.status === "Pending").length} pending lead(s) and ${draftedCount} drafted email(s) ready.`
+                          : "Import your HR leads CSV or sync a Google Sheet to launch your first campaign."}
+                      </p>
+                    </div>
+                  </div>
+
                   <div className="stats-grid">
                     <div className="stat-card">
-                      <div className="stat-label">Total Leads</div>
-                      <div className="stat-value tabular">{leads.length}</div>
+                      <div className="stat-top">
+                        <div className="stat-label">Total Leads</div>
+                        <span className="stat-icon-badge">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                          </svg>
+                        </span>
+                      </div>
+                      <div className="stat-value tabular">{totalLeadsCount}</div>
                       <div className="stat-sub">Synced from Sheets &amp; CSV</div>
                     </div>
+
                     <div className="stat-card">
-                      <div className="stat-label">Drafted</div>
-                      <div className="stat-value tabular">
-                        {leads.filter((l) => l.status === "Drafted").length}
+                      <div className="stat-top">
+                        <div className="stat-label">Drafted</div>
+                        <span className="stat-icon-badge">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                          </svg>
+                        </span>
                       </div>
+                      <div className="stat-value tabular">{draftedCount}</div>
                       <div className="stat-sub">Ready to send</div>
                     </div>
+
                     <div className="stat-card">
-                      <div className="stat-label">Sent</div>
-                      <div className="stat-value tabular">
-                        {leads.filter((l) => l.status === "Sent").length}
+                      <div className="stat-top">
+                        <div className="stat-label">Sent</div>
+                        <span className="stat-icon-badge">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <line x1="22" y1="2" x2="11" y2="13" />
+                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                          </svg>
+                        </span>
                       </div>
+                      <div className="stat-value tabular">{sentCount}</div>
                       <div className="stat-sub">Resume attached</div>
                     </div>
+
                     <div className="stat-card">
-                      <div className="stat-label">HR Replies</div>
-                      <div className="stat-value tabular">
-                        {leads.filter((l) => l.status === "Replied").length}
+                      <div className="stat-top">
+                        <div className="stat-label">HR Replies</div>
+                        <span className="stat-icon-badge" style={{ color: "var(--teal)" }}>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <polyline points="9 11 12 14 22 4" />
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                          </svg>
+                        </span>
                       </div>
-                      <div className="stat-sub">Detected via IMAP</div>
+                      <div className="stat-value tabular" style={{ color: "var(--teal)" }}>
+                        {repliedCount}
+                      </div>
+                      <div className="stat-sub">{replyRate}% reply rate via IMAP</div>
                     </div>
                   </div>
 

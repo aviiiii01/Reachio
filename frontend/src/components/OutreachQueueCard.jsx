@@ -75,88 +75,106 @@ export default function OutreachQueueCard({
 
   return (
     <section className="card">
-      <div className="card-header">
-        <h2>Outreach Queue &amp; Contacts</h2>
-        <div className="queue-controls">
+      <div className="card-header" style={{ marginBottom: 14 }}>
+        <div>
+          <h2>Outreach Queue &amp; Contacts</h2>
+          <p className="card-desc" style={{ marginBottom: 0, marginTop: 2 }}>
+            Configure your drafting mode, queue limits, and launch outreach.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={onSavePreferences}
+          disabled={savingPrefs}
+          title="Save template mode, limits, and note for your account"
+        >
+          {savingPrefs ? "Saving..." : "Save Settings"}
+        </button>
+      </div>
+
+      <div className="queue-settings-grid">
+        <label>
+          Drafting Mode
           <select
-            className="mode-select"
             value={mode}
             onChange={(e) => onModeChange(e.target.value)}
           >
             <option value="template">General Template (Instant, 0 API wait)</option>
-            <option value="ai">AI Personalized (LLM + 60s cooldown)</option>
+            <option value="ai">AI Personalized (LLM + cooldown)</option>
           </select>
-          <label className="inline-num" title="Max emails to process in one queue run">
-            Limit
-            <input
-              type="number"
-              min="1"
-              max="500"
-              value={limit}
-              onChange={(e) => onLimitChange(Number(e.target.value || 40))}
-            />
-          </label>
-          <label className="inline-num" title="Seconds to wait after each LLM API call">
-            LLM Wait(s)
-            <input
-              type="number"
-              min="0"
-              max="300"
-              value={llmDelay}
-              onChange={(e) => onLlmDelayChange(Number(e.target.value || 60))}
-            />
-          </label>
+        </label>
+
+        <label title="Max emails to process in one queue run">
+          Queue Limit
+          <input
+            type="number"
+            min="1"
+            max="500"
+            value={limit}
+            onChange={(e) => onLimitChange(Number(e.target.value || 40))}
+          />
+        </label>
+
+        <label title="Seconds to wait after each LLM API call">
+          LLM Wait (s)
+          <input
+            type="number"
+            min="0"
+            max="300"
+            value={llmDelay}
+            onChange={(e) => onLlmDelayChange(Number(e.target.value || 60))}
+          />
+        </label>
+
+        <label>
+          Custom Note (optional)
           <input
             type="text"
-            className="note-input"
             value={customNote}
             onChange={(e) => onCustomNoteChange(e.target.value)}
-            placeholder="Optional note"
+            placeholder="e.g. Highlight GenAI projects"
           />
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={onSavePreferences}
-            disabled={savingPrefs}
-            title="Save template mode, limits, and note for your account"
-          >
-            {savingPrefs ? "Saving..." : "Save Settings"}
-          </button>
-        </div>
+        </label>
       </div>
 
       <div className="action-bar">
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={() => onDraftSelected(selectedIds)}
-        >
-          Draft Selected ({selectedIds.length})
-        </button>
-        <button type="button" className="btn btn-primary" onClick={onDraftAll}>
-          Draft All Pending
-        </button>
-        <button
-          type="button"
-          className="btn btn-success"
-          onClick={() => onSendSelected(selectedIds)}
-        >
-          Send Selected ({selectedIds.length})
-        </button>
-        <span className="bar-sep" />
-        <button
-          type="button"
-          className="btn btn-primary"
-          disabled={queueStatus?.running}
-          onClick={() => onStartQueue(selectedIds)}
-        >
-          Start Auto-Queue (Draft + Send)
-        </button>
-        {queueStatus?.running && (
-          <button type="button" className="btn btn-danger" onClick={onStopQueue}>
-            Stop Queue
+        <div className="action-bar-group">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => onDraftSelected(selectedIds)}
+          >
+            Draft Selected ({selectedIds.length})
           </button>
-        )}
+          <button type="button" className="btn btn-secondary" onClick={onDraftAll}>
+            Draft All Pending
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => onSendSelected(selectedIds)}
+          >
+            Send Selected ({selectedIds.length})
+          </button>
+        </div>
+
+        <div className="action-bar-group" style={{ marginLeft: "auto" }}>
+          {queueStatus?.running && (
+            <button type="button" className="btn btn-danger" onClick={onStopQueue}>
+              Stop Queue
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn btn-accent"
+            disabled={queueStatus?.running}
+            onClick={() => onStartQueue(selectedIds)}
+          >
+            <span>Start Auto-Queue (Draft + Send)</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
 
       {showQueueBar && (

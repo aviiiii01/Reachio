@@ -129,10 +129,37 @@ def update_profile(
             (current_user["id"],),
         ).fetchone()
         if not row:
-            logger.warning("[user=%s] Profile update failed — no profile found", current_user["id"])
-            raise HTTPException(
-                status_code=404, detail="No resume profile found. Upload a resume first."
+            logger.info("[user=%s] Creating initial candidate profile via PUT", current_user["id"])
+            base = CandidateProfile(
+                full_name=current_user.get("full_name", ""),
+                email=current_user.get("email", ""),
             )
+            updated = base.model_copy(update=payload.model_dump(exclude_none=True))
+            cur = conn.execute(
+                """
+                INSERT INTO candidate_profiles (
+                    user_id, full_name, email, phone, total_experience_years,
+                    target_roles, skills_json, highlights_json,
+                    notice_period, summary, resume_filename, resume_path, raw_text
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, '', '', '')
+                RETURNING id
+                """,
+                (
+                    current_user["id"],
+                    updated.full_name,
+                    updated.email,
+                    updated.phone,
+                    updated.total_experience_years,
+                    json.dumps(updated.target_roles),
+                    json.dumps(updated.skills),
+                    json.dumps(updated.highlights),
+                    updated.notice_period,
+                    updated.summary,
+                ),
+            )
+            updated.id = cur.fetchone()["id"]
+            logger.info("[user=%s] Initial candidate profile created (id=%s)", current_user["id"], updated.id)
+            return updated
 
         current = _row_to_profile(row)
         updated = current.model_copy(update=payload.model_dump(exclude_none=True))

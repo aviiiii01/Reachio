@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import FileDropzone from "./FileDropzone";
 
 export default function ResumeCard({ profile, onUpload, onSaveProfile }) {
   const [file, setFile] = useState(null);
@@ -64,20 +65,30 @@ export default function ResumeCard({ profile, onUpload, onSaveProfile }) {
         </span>
       </div>
 
-      <div className="upload-row">
-        <input
-          type="file"
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 18 }}>
+        <FileDropzone
           accept=".pdf,.docx,.doc"
-          onChange={(e) => setFile(e.target.files?.[0] || null)}
+          file={file}
+          onFileSelect={setFile}
+          loading={uploading}
+          loadingText="Parsing resume with AI..."
+          title="Drag & drop your PDF or DOCX resume here, or click to browse"
+          hint={
+            profile?.resume_filename
+              ? `Current resume: ${profile.resume_filename}`
+              : "Recommended: 1–2 page PDF resume"
+          }
         />
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={handleUpload}
-          disabled={!file || uploading}
-        >
-          {uploading ? "Parsing..." : "Upload & Parse"}
-        </button>
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleUpload}
+            disabled={!file || uploading}
+          >
+            {uploading ? "Parsing..." : "Upload & Parse Resume"}
+          </button>
+        </div>
       </div>
 
       <form onSubmit={handleSave} className="profile-form">

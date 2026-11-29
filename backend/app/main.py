@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import init_db
 from app.logging_config import setup_logging
-from app.routers import auth, campaigns, leads, resume, template
+from app.routers import auth, campaigns, dashboard, leads, resume, template
 
 logger = logging.getLogger("main")
 
@@ -48,8 +48,8 @@ def _get_cors_origins() -> List[str]:
 
 
 app = FastAPI(
-    title="HR Outreach Mail Agent API",
-    description="REST API for Resume Parsing, HR Lead Ingestion (Sheets/CSV), and Personalized Outreach.",
+    title="Reachio API",
+    description="REST API for Reachio — Resume Parsing, HR Lead Ingestion (Sheets/CSV), and Personalized Outreach.",
     version="2.0.0",
     lifespan=lifespan,
 )
@@ -77,6 +77,7 @@ async def _request_logger(request: Request, call_next):
 
 
 app.include_router(auth.router)
+app.include_router(dashboard.router)
 app.include_router(resume.router)
 app.include_router(leads.router)
 app.include_router(campaigns.router)
