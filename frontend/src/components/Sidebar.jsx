@@ -64,29 +64,53 @@ export default function Sidebar({
   hasResume,
   onLogout,
   onGoHome,
+  mobileOpen = false,
+  onCloseMobile,
 }) {
   const initial = (user?.full_name || user?.email || "U").charAt(0);
 
   return (
-    <aside className="sidebar">
-      <div>
-        <a
-          href="/"
-          className="sidebar-brand"
-          style={{ textDecoration: "none", cursor: "pointer" }}
-          onClick={(e) => {
-            if (onGoHome) {
-              e.preventDefault();
-              onGoHome();
-            }
-          }}
-        >
-          <span className="brand-square">R</span>
-          <div>
-            <div className="sidebar-brand-title">Reachio</div>
-            <div className="sidebar-brand-sub">HR Outreach Platform</div>
+    <>
+      {mobileOpen && (
+        <div
+          className="mobile-drawer-backdrop"
+          onClick={onCloseMobile}
+          aria-hidden="true"
+        />
+      )}
+      <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`}>
+        <div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+            <a
+              href="/"
+              className="sidebar-brand"
+              style={{ textDecoration: "none", cursor: "pointer", flex: 1, marginBottom: 0, borderBottom: "none", paddingBottom: 4 }}
+              onClick={(e) => {
+                if (onGoHome) {
+                  e.preventDefault();
+                  onGoHome();
+                }
+                if (onCloseMobile) onCloseMobile();
+              }}
+            >
+              <span className="brand-square">R</span>
+              <div>
+                <div className="sidebar-brand-title">Reachio</div>
+                <div className="sidebar-brand-sub">HR Outreach Platform</div>
+              </div>
+            </a>
+            {onCloseMobile && (
+              <button
+                type="button"
+                className="mobile-drawer-close"
+                onClick={onCloseMobile}
+                aria-label="Close navigation"
+              >
+                ×
+              </button>
+            )}
           </div>
-        </a>
+          <div style={{ borderBottom: "1px solid var(--border)", margin: "12px 0 16px" }} />
 
         <div className="sidebar-section-label">Workspace</div>
         <nav className="sidebar-nav">
@@ -101,7 +125,10 @@ export default function Sidebar({
                 key={item.id}
                 type="button"
                 className={`nav-item ${activeTab === item.id ? "active" : ""}`}
-                onClick={() => onSelectTab(item.id)}
+                onClick={() => {
+                  onSelectTab(item.id);
+                  if (onCloseMobile) onCloseMobile();
+                }}
               >
                 <span className="nav-item-left">
                   <span className="nav-icon">{item.icon}</span>
@@ -137,6 +164,7 @@ export default function Sidebar({
           </button>
         </div>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

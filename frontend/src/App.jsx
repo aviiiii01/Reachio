@@ -44,6 +44,23 @@ const TAB_ROUTES = {
   settings: "/dashboard/settings",
 };
 
+// Every valid pathname in the app — anything else gets redirected
+const KNOWN_ROUTES = new Set([
+  "/",
+  "/login",
+  "/register",
+  "/onboarding",
+  "/dashboard",
+  "/dashboard/resume",
+  "/dashboard/sources",
+  "/dashboard/template",
+  "/dashboard/settings",
+]);
+
+function isKnownRoute(pathname) {
+  return KNOWN_ROUTES.has(pathname);
+}
+
 function tabFromPath(pathname) {
   if (pathname === "/dashboard/resume") return "resume";
   if (pathname === "/dashboard/sources") return "sources";
@@ -78,6 +95,7 @@ export default function App() {
   const [savingPrefs, setSavingPrefs] = useState(false);
   const [queueStatus, setQueueStatus] = useState(null);
   const [editingLead, setEditingLead] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const activeTab = tabFromPath(route);
 
@@ -100,6 +118,21 @@ export default function App() {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  // Smart redirect: unknown routes → best destination based on auth state
+  useEffect(() => {
+    if (!authChecked) return; // wait until we know who the user is
+    if (isKnownRoute(route)) return; // valid route, do nothing
+
+    const destination = user
+      ? user.onboarding_completed
+        ? "/dashboard"
+        : "/onboarding"
+      : "/";
+
+    window.history.replaceState({}, "", destination);
+    setRoute(destination);
+  }, [route, user, authChecked]);
 
   useEffect(() => {
     applyThemeProgress(themeT);
@@ -574,10 +607,12 @@ export default function App() {
         <div className="workspace-shell">
           <Sidebar
             activeTab={activeTab}
-            onSelectTab={(tab) => navigate(TAB_ROUTES[tab] || "/dashboard")}
+            onSelectTab={(tab) => { navigate(TAB_ROUTES[tab] || "/dashboard"); setMobileMenuOpen(false); }}
             user={user}
             leadCount={leads.length}
             hasResume={Boolean(profile?.resume_filename)}
+            mobileOpen={mobileMenuOpen}
+            onCloseMobile={() => setMobileMenuOpen(false)}
             onGoHome={() => navigate("/")}
             onLogout={() => {
               handleLogout();
@@ -592,6 +627,8 @@ export default function App() {
               onExportCsv={handleExportCsv}
               themeT={themeT}
               onThemeChange={setThemeT}
+              onOpenMenu={() => setMobileMenuOpen(true)}
+              hasPendingSetup={!profile?.resume_filename || leads.length === 0 || !user?.smtp_configured}
             />
 
             <main className="page-content" key={activeTab}>

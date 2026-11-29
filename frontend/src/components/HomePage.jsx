@@ -23,6 +23,27 @@ const TRUSTED_COMPANIES = [
   "Swiggy",
   "BrowserStack",
   "Meesho",
+  "Flipkart",
+  "PhonePe",
+  "Groww",
+  "Zomato",
+  "Ola",
+  "Paytm",
+  "Myntra",
+  "ShareChat",
+  "Juspay",
+  "Navi",
+  "Slice",
+  "Jupiter",
+  "Setu",
+  "Leadsquared",
+  "Zoho",
+  "Freshworks",
+  "Cleartax",
+  "Darwinbox",
+  "Chargebee",
+  "Hasura",
+  "Innovaccer",
 ];
 
 const DASHBOARD_MOCK_ROWS = [
@@ -544,12 +565,24 @@ export default function HomePage({ onGetStarted, onSignIn, user, onGoDashboard, 
             <div className="trusted-label">
               Trusted by job seekers reaching hiring teams at
             </div>
-            <div className="trusted-logos">
-              {TRUSTED_COMPANIES.map((company) => (
-                <span key={company} className="trusted-logo-item">
-                  {company}
-                </span>
-              ))}
+            <div className="trusted-marquee-wrap">
+              <div className="trusted-logos">
+                {/* Render list twice for seamless infinite scroll */}
+                <div className="trusted-logos-half">
+                  {TRUSTED_COMPANIES.map((company) => (
+                    <span key={company} className="trusted-logo-item">
+                      {company}
+                    </span>
+                  ))}
+                </div>
+                <div className="trusted-logos-half" aria-hidden="true">
+                  {TRUSTED_COMPANIES.map((company) => (
+                    <span key={`dup-${company}`} className="trusted-logo-item">
+                      {company}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
         </RevealOnScroll>

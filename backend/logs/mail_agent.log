@@ -1255,3 +1255,215 @@ RuntimeError: Configure your Email and App Password in Mail Account Settings to 
 2026-11-29 06:05:08  [32mINFO[0m resume             | [user=4] Creating initial candidate profile via PUT
 2026-11-29 06:05:08  [32mINFO[0m resume             | [user=4] Initial candidate profile created (id=4)
 2026-11-29 06:05:08  [32mINFO[0m main               | PUT    /api/resume                                   → 200
+2026-11-29 13:20:06  [32mINFO[0m root               | ============================================================
+2026-11-29 13:20:06  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-29 13:20:06  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-29 13:20:06  [32mINFO[0m root               | ============================================================
+2026-11-29 13:20:06  [32mINFO[0m main               | Initialising database …
+2026-11-29 13:20:06  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-29 13:20:14  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 13:20:22  [32mINFO[0m auth               | Login attempt for email=avinashlodhi99@gmail.com
+2026-11-29 13:20:22  [32mINFO[0m auth               | [user=2] Logged in successfully
+2026-11-29 13:20:22  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-29 13:20:22  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:20:22  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:20:22  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:20:22  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:20:43  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 13:20:43  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 13:20:43  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 13:20:46  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 13:20:46  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 13:21:11  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:21:11  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:21:30  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 13:21:30  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 13:21:41  [32mINFO[0m leads              | [user=2] CSV export requested
+2026-11-29 13:21:41  [32mINFO[0m csv_service        | [user=2] Exporting leads to CSV
+2026-11-29 13:21:41  [32mINFO[0m csv_service        | [user=2] CSV exported — 0 rows → /Users/aviiiii01/Documents/Mail_Agent/data/exports/hr_leads_status_user_2.csv
+2026-11-29 13:21:41  [32mINFO[0m leads              | [user=2] CSV exported to /Users/aviiiii01/Documents/Mail_Agent/data/exports/hr_leads_status_user_2.csv
+2026-11-29 13:21:41  [32mINFO[0m main               | GET    /api/leads/export-csv                         → 200
+2026-11-29 13:22:09  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:22:09  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:22:13  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:22:13  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:22:40  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:22:40  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:22:41  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 13:22:41  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 13:22:41  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 13:23:52  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:23:52  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:23:53  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:23:53  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:23:54  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 13:23:54  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 13:23:54  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 13:23:54  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 13:23:55  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 13:23:55  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 13:23:55  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 13:23:55  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:23:55  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:24:01  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:24:01  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:24:01  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:24:01  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:24:01  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:24:01  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:24:01  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:24:01  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:24:01  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:24:01  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:24:06  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:24:06  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:24:49  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:24:49  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:24:49  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:24:49  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:24:49  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:24:49  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:24:49  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:24:49  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:24:49  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:24:49  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:25:30  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 13:25:36  [32mINFO[0m auth               | Login attempt for email=avinashlodhi99@gmail.com
+2026-11-29 13:25:37  [32mINFO[0m auth               | [user=2] Logged in successfully
+2026-11-29 13:25:37  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-29 13:25:37  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:25:37  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:25:37  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:25:37  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:25:47  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:25:47  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:25:47  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:25:47  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:25:47  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:25:47  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:25:47  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:25:47  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:25:47  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:25:47  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:25:54  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 13:25:54  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 13:25:57  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:25:57  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:26:01  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:26:01  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:26:50  [32mINFO[0m campaigns          | [user=2] Queue start — mode=template, dry_run=False, max=40, llm_delay=60s
+2026-11-29 13:26:51  [33mWARNING[0m campaigns          | [user=2] Queue start rejected — no eligible leads
+2026-11-29 13:26:51  [32mINFO[0m main               | POST   /api/campaigns/queue/start                    → 400
+2026-11-29 13:26:58  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:26:58  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:26:58  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:26:58  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:26:58  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:26:58  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:26:58  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:26:58  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:27:02  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:27:02  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:27:02  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:27:02  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:27:02  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:27:02  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:27:02  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:27:02  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:27:05  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:27:05  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:27:05  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:27:05  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:27:05  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:27:05  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:27:05  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:27:05  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:27:07  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:27:07  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:27:07  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:27:07  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:27:07  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:27:07  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:27:07  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:27:07  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:28:03  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 13:35:10  [32mINFO[0m main               | GET    /api/dashboard/auth-meta                      → 200
+2026-11-29 13:35:17  [32mINFO[0m auth               | Login attempt for email=avinashlodhi99@gmail.com
+2026-11-29 13:35:17  [32mINFO[0m auth               | [user=2] Logged in successfully
+2026-11-29 13:35:17  [32mINFO[0m main               | POST   /api/auth/login                               → 200
+2026-11-29 13:35:17  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:17  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:17  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:17  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:20  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:20  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:20  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:20  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:20  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:20  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:20  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:20  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:20  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:20  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:23  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:23  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:23  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:23  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:23  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:23  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:23  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:23  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:23  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:23  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:30  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:30  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:30  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:30  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:30  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:30  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:30  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:30  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:30  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:30  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:31  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:31  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:31  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:31  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:31  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:31  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:31  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:31  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:31  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:31  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:35  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:35  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:35  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:35  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:35  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:35  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:35  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:35  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:35  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:35  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:39  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:39  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:39  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:35:39  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:39  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:35:39  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:39  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:39  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:35:39  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:35:39  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:36:57  [36mDEBUG[0m resume             | [user=2] Fetching resume profile
+2026-11-29 13:36:57  [36mDEBUG[0m resume             | [user=2] Profile found: Avinash Lodhi.pdf
+2026-11-29 13:36:57  [32mINFO[0m main               | GET    /api/resume                                   → 200
+2026-11-29 13:36:57  [36mDEBUG[0m leads              | [user=2] Listed 0 leads
+2026-11-29 13:36:57  [32mINFO[0m main               | GET    /api/leads                                    → 200
+2026-11-29 13:36:58  [36mDEBUG[0m auth               | [user=2] /me called
+2026-11-29 13:36:58  [32mINFO[0m main               | GET    /api/auth/me                                  → 200
+2026-11-29 13:36:58  [36mDEBUG[0m template           | [user=2] Template fetched — source=default
+2026-11-29 13:36:58  [32mINFO[0m main               | GET    /api/template                                 → 200
+2026-11-29 13:36:59  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
+2026-11-29 13:36:59  [32mINFO[0m main               | GET    /api/dashboard                                → 200
+2026-11-29 13:41:29  [32mINFO[0m main               | Server shutting down. Goodbye.
