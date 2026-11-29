@@ -1467,3 +1467,10 @@ RuntimeError: Configure your Email and App Password in Mail Account Settings to 
 2026-11-29 13:36:59  [36mDEBUG[0m dashboard          | [user=2] Fetching full dashboard payload
 2026-11-29 13:36:59  [32mINFO[0m main               | GET    /api/dashboard                                → 200
 2026-11-29 13:41:29  [32mINFO[0m main               | Server shutting down. Goodbye.
+2026-11-29 22:26:29  [32mINFO[0m root               | ============================================================
+2026-11-29 22:26:29  [32mINFO[0m root               | Mail Agent backend starting — log level: DEBUG
+2026-11-29 22:26:29  [32mINFO[0m root               | Log file: /Users/aviiiii01/Documents/Mail_Agent/backend/logs/mail_agent.log
+2026-11-29 22:26:29  [32mINFO[0m root               | ============================================================
+2026-11-29 22:26:29  [32mINFO[0m main               | Initialising database …
+2026-11-29 22:26:29  [32mINFO[0m main               | Database ready. Routers mounted. Server is live.
+2026-11-29 22:27:46  [32mINFO[0m main               | Server shutting down. Goodbye.
